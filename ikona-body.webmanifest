@@ -1,0 +1,15 @@
+{
+ "name": "Body Tracker",
+ "short_name": "Body Tracker",
+ "start_url": "bodytracker.html",
+ "display": "standalone",
+ "background_color": "#f7faf9",
+ "theme_color": "#dfe7e6",
+ "icons": [
+  {
+   "src": "ikona-body.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

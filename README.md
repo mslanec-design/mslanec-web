@@ -8,7 +8,9 @@ Osobní web Martina Slance. Běží na GitHub Pages z větve `main`.
 | `kalkulacka.html` | Finanční kalkulačka |
 | `prevodnik.html` | Převodník jednotek |
 | `unit.converter.html`, `unit-converter.html` | Přesměrování ze starých adres |
-| `bodytracker.html`, `zdravi.html` | Osobní trackery, data zůstávají jen v prohlížeči |
+| `bodytracker.html`, `zdravi.html` | Trackery, data zůstávají jen v prohlížeči návštěvníka |
+| `tracker.js`, `tracker.css` | Společný základ obou trackerů |
+| `ikona-*` | Ikony trackerů pro plochu telefonu |
 | `fonts/` | Písmo Archivo |
 
 Do repozitáře nepatří žádná osobní data ani zálohy z trackerů.
