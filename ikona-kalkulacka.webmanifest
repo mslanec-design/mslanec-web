@@ -1,0 +1,16 @@
+{
+ "name": "Finanční kalkulačka",
+ "short_name": "Kalkulačka",
+ "start_url": "kalkulacka.html",
+ "scope": "kalkulacka.html",
+ "display": "standalone",
+ "background_color": "#f7faf9",
+ "theme_color": "#dfe7e6",
+ "icons": [
+  {
+   "src": "ikona-kalkulacka.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -5,20 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zdraví Tracker | Martin Slanec</title>
 <meta name="description" content="Zapisujte si váhu, tlak, tep a další hodnoty a sledujte jejich vývoj. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
+<link rel="canonical" href="https://mslanec.cz/zdravi.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Zdraví Tracker">
+<meta property="og:description" content="Zapisujte si váhu, tlak, tep a další hodnoty a sledujte jejich vývoj. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
+<meta property="og:url" content="https://mslanec.cz/zdravi.html">
+<meta property="og:image" content="https://mslanec.cz/nahled-zdravi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe7e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zdraví Tracker">
 <link rel="icon" href="ikona-zdravi.png">
 <link rel="apple-touch-icon" href="ikona-zdravi.png">
 <link rel="manifest" href="ikona-zdravi.webmanifest?v=2">
-<link rel="stylesheet" href="tracker.css?v=4910d428">
+<link rel="stylesheet" href="tracker.css?v=6673da90">
 </head>
 <body>
 <header><div class="wrap"><a class="home" href="/">Martin Slanec</a></div></header>
 <main id="app"></main>
 <noscript><div class="wrap" style="padding:30px 20px">Aplikace potřebuje zapnutý JavaScript.</div></noscript>
 <footer><div class="wrap">Aplikace slouží k vlastnímu přehledu. Neurčuje diagnózu a nenahrazuje lékaře.</div></footer>
-<script src="tracker.js?v=b12369e3"></script>
+<script src="instalace.js?v=672a44aa"></script>
+<script src="tracker.js?v=24f62df9"></script>
 <script>
 const div=(a,b)=>a==null||b==null?null:a/b, r2=(v,d)=>v==null||!isFinite(v)?null:+v.toFixed(d);
 const vyska=P=>P.vyska||null, zena=P=>P.pohlavi==='z';

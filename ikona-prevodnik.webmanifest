@@ -1,0 +1,16 @@
+{
+ "name": "Převodník jednotek",
+ "short_name": "Převodník",
+ "start_url": "prevodnik.html",
+ "scope": "prevodnik.html",
+ "display": "standalone",
+ "background_color": "#f7faf9",
+ "theme_color": "#dfe7e6",
+ "icons": [
+  {
+   "src": "ikona-prevodnik.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

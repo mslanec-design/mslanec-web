@@ -23,27 +23,13 @@ const name=m=>typeof m.label==='function'?m.label(P()):m.label;
 const lastOf=(m,rs)=>{for(let i=rs.length-1;i>=0;i--){const a=full(m,rs[i]);if(a)return{a,r:rs[i],i}}return null};
 const stat=(m,a)=>a&&m.status&&a.every(x=>x!=null)?m.status(a.length>1?a:a[0],P()):null;
 
-/* přidání na plochu telefonu */
-const VPLOSE=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const ANDROID=/Android/.test(navigator.userAgent);
-let instalace=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalace=e;if(dlg.open&&$('.how',dlg)){dlg.close();openPwa()}});
-const SDILET='<svg width="17" height="21" viewBox="0 0 17 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5H2v11.6h13V7.5h-3.5M8.5 13V1.6M4.9 5l3.6-3.6L12.1 5"/></svg>';
-function openPwa(){
-  const i=`<h3>iPhone</h3><ol><li>Otevřete tuhle stránku v Safari. Uvnitř Facebooku nebo LinkedInu to nejde.</li><li>Klepněte na Sdílet ${SDILET}. Když ho nevidíte, je schovaný pod třemi tečkami.</li><li>Vyberte <b>Přidat na plochu</b>. Bývá níž v nabídce.</li><li>Otevírání jako webová aplikace nechte zapnuté a klepněte na <b>Přidat</b>.</li></ol>
-   <p><b>Zapisovat začněte až v aplikaci na ploše.</b> Má vlastní úložiště a měření ze Safari v ní neuvidíte.${recs.length?' Ta, která už tu máte, přenesete zálohou: dole na stránce ji stáhněte a v aplikaci na ploše nahrajte.':' Kdybyste nějaká měli, přenesete je zálohou.'}</p>`;
-  const a=`<h3>Android</h3>${instalace?'<p>Stačí jedno klepnutí a potvrdit.</p><p style="margin-top:10px"><button type="button" class="btn p" data-inst>Nainstalovat</button></p>':'<ol><li>Otevřete tuhle stránku v Chromu.</li><li>Klepněte na tři tečky. Podle telefonu jsou nahoře, nebo dole.</li><li>Vyberte <b>Nainstalovat a vytvořit zástupce</b>. Někde se položka jmenuje <b>Přidat na plochu</b>.</li><li>Zvolte <b>Nainstalovat</b> a potvrďte.</li></ol>'}`;
-  dlg.innerHTML=`<h2>Aplikace ve vašem telefonu</h2><p>Přidejte si ${C.title} na plochu. Bude mít vlastní ikonu a otevře se jako běžná aplikace. Nic se nestahuje z obchodu.${IOS||ANDROID?'':' V telefonu otevřete <b>mslanec.cz/'+C.file+'</b>.'}</p><div class="how">${IOS?i:ANDROID?a:i+a}</div><div class="acts"><button type="button" class="btn" data-x>Zavřít</button></div>`;
-  const b=$('[data-inst]',dlg);if(b)b.onclick=async()=>{const p=instalace;instalace=null;dlg.close();p.prompt()};
-  dlg.showModal();dlg.scrollTop=0;
-}
+Instalace({nazev:C.title,soubor:C.file,iphone:()=>`<p><b>Zapisovat začněte až v aplikaci na ploše.</b> Má vlastní úložiště a měření ze Safari v ní neuvidíte.${recs.length?' Ta, která už tu máte, přenesete zálohou: dole na stránce ji stáhněte a v aplikaci na ploše nahrajte.':' Kdybyste nějaká měli, přenesete je zálohou.'}</p>`});
 function render(){
   const rs=data(), any=rs.length>0;
   if(any&&!vis(rs).some(m=>m.k===sel))sel=vis(rs)[0].k;
   app.innerHTML=`${demo?`<div class="demo"><div class="wrap"><span>Tohle je ukázka s vymyšlenými hodnotami.</span><button class="lk" data-a="undemo">Ukončit ukázku</button></div></div>`:''}
   <div class="top"><div class="wrap"><h1>${C.title}</h1><p>${C.intro}</p>
-  <div class="acts"><button class="btn p" data-a="add">Zapsat měření</button>${C.settings?'<button class="btn" data-a="set">Nastavení</button>':''}${VPLOSE?'':'<button class="btn" data-a="pwa">Přidat do telefonu</button>'}</div></div></div>
+  <div class="acts"><button class="btn p" data-a="add">Zapsat měření</button>${C.settings?'<button class="btn" data-a="set">Nastavení</button>':''}${VPLOSE?'':'<button class="btn" data-instalace>Přidat do telefonu</button>'}</div></div></div>
   ${any?`<div class="wrap main"><section class="det${C.figure?'':' sticky'}" id="det" aria-live="polite"></section><section id="pick"></section></div>
   <section class="wrap hist"><h2>Historie</h2><div class="tw" id="tab" tabindex="0" role="region" aria-label="Historie měření"></div>${backup()}</section>`
   :`<div class="wrap"><div class="empty"><h2>Zatím tu nic není</h2><p>Zapište první měření, nebo se nejdřív podívejte, jak to vypadá s vymyšlenými hodnotami.</p>
@@ -150,7 +136,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,[data-m]');if(
   if(d.p){prof={...prof,postava:d.p};if(demo)C.demoProfile={postava:d.p};else write(C.profKey,prof);render();$(`[data-p="${d.p}"]`).focus({preventScroll:true});return}
   if(d.e)return openForm(d.e);
   if(d.d){if(confirm(`Smazat měření z ${dLong(d.d)}?`)){const n=recs.filter(r=>r.date!==d.d);if(write(C.key,n)){recs=n;render()}}return}
-  ({add:()=>openForm(),set:openSet,pwa:openPwa,demo:()=>goDemo(true),undemo:()=>goDemo(false),save:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(recs,null,1)],{type:'application/json'}));a.download=C.key+'-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}})[d.a]?.();
+  ({add:()=>openForm(),set:openSet,demo:()=>goDemo(true),undemo:()=>goDemo(false),save:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(recs,null,1)],{type:'application/json'}));a.download=C.key+'-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}})[d.a]?.();
 });
 app.addEventListener('change',async e=>{if(e.target.id!=='imp'||!e.target.files[0])return;
   try{const d=JSON.parse(await e.target.files[0].text());

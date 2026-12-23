@@ -10,9 +10,13 @@ Osobní web Martina Slance. Běží na GitHub Pages z větve `main`.
 | `unit.converter.html`, `unit-converter.html` | Přesměrování ze starých adres |
 | `bodytracker.html`, `zdravi.html` | Trackery, data zůstávají jen v prohlížeči návštěvníka |
 | `tracker.js`, `tracker.css` | Společný základ obou trackerů |
-| `ikona-*` | Ikony trackerů pro plochu telefonu |
+| `ikona-*` | Ikony nástrojů pro plochu telefonu |
+| `instalace.js`, `sw.js` | Přidání do telefonu a práce bez internetu |
+| `404.html` | Stránka pro špatnou adresu |
+| `nahled-*.png` | Obrázky při sdílení odkazu |
+| `sitemap.xml`, `robots.txt` | Pro vyhledávače |
 | `fonts/` | Písmo Archivo |
 
 Do repozitáře nepatří žádná osobní data ani zálohy z trackerů.
 
-Po změně `tracker.js` nebo `tracker.css` změňte v obou trackerech číslo za `?v=`, jinak prohlížeče chvíli používají starou verzi.
+Po změně `tracker.js`, `tracker.css` nebo `instalace.js` změňte na stránkách, které je používají, číslo za `?v=`, jinak prohlížeče chvíli používají starou verzi.
