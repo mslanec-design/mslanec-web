@@ -1,12 +1,12 @@
 /* Anonymní počítání návštěv (mslanec.goatcounter.com). Bez cookies a bez cizího skriptu.
    Posílá jen název stránky nebo sekce, odkud návštěvník přišel a šířku displeje.
    Nikdy ne to, co si kdo zapíše nebo spočítá, proto ani parametry z adresy.
-   Vlastní zařízení se vyřadí otevřením mslanec.cz/#nepocitat (stejně se zase zapne). */
+   Vlastní zařízení se vyřadí otevřením mslanec.cz/#nepocitat, zpátky se zapne přes mslanec.cz/#pocitat. */
 (()=>{
 const CIL='https://mslanec.goatcounter.com/count',KL='nepocitat';
 let mimo=false;try{mimo=localStorage.getItem(KL)==='1';
-  if(location.hash==='#'+KL){mimo=!mimo;mimo?localStorage.setItem(KL,'1'):localStorage.removeItem(KL);history.replaceState(null,'',location.pathname);
-    alert(mimo?'Návštěvy z tohoto zařízení se teď nepočítají.':'Návštěvy z tohoto zařízení se zase počítají.')}}catch(e){}
+  if(/^#(ne)?pocitat$/.test(location.hash)){mimo=location.hash==='#'+KL;mimo?localStorage.setItem(KL,'1'):localStorage.removeItem(KL);history.replaceState(null,'',location.pathname);
+    alert(mimo?'Hotovo, návštěvy z tohoto zařízení se nepočítají.':'Návštěvy z tohoto zařízení se zase počítají.')}}catch(e){}
 const jede=!mimo&&!navigator.webdriver&&/(^|\.)mslanec\.cz$/.test(location.hostname);
 const uz=new Set();
 function posli(p,t,udalost){
