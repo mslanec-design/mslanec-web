@@ -54,7 +54,7 @@ const INK='#17181a',YEL='#ffcc00',GR='#c9cbcf';
 const W=360,FH=98,T=8,L=26,R=334;                        // rozměry stavby
 const G=n=>n<60?933:560,V0=n=>n<60?280:226;               // výš než v 60. patře se skáče jako na Měsíci
 const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HLASKY={5:'Základy drží',10:'Hrubá stavba',15:'Okna jsou tam',22:'Kolaudace!',30:'To už je mrakodrap',40:'Dejte si pauzu',45:'Vítejte ve vesmíru',60:'Slabší gravitace',90:'Posledních deset',100:'Hotovo!'};
+const HLASKY={5:'Základy drží',10:'Hrubá stavba',15:'Okna jsou tam',22:'Kolaudace!',30:'To už je mrakodrap',40:'Dejte si pauzu',45:'Vítejte ve vesmíru',60:'Slabší gravitace',62:'Skafandr sedí',90:'Posledních deset',100:'Hotovo!'};
 const TOP=100,NIC=new Set([22,44,78]);                    // střecha a patra bez překážek
 let rek=0;try{rek=+localStorage.getItem('hra-rekord')||0}catch(e){}
 let S,F,cam=0,zvuk=false,ac=null,konf=[],hlT=0;
@@ -136,12 +136,24 @@ function muz(){
     n1=[s*.85+.12,s*.85+.12-k(f)];n2=[s2*.85+.12,s2*.85+.12-k(f+Math.PI)];
     r1=[-s*.9,-s*.9+1.15];r2=[s*.9,s*.9+1.15];by=-21-Math.abs(Math.cos(f))*1.8}
   const sx=Math.sin(na)*17,sy=by-Math.cos(na)*16;
+  if((S.st==='zeb'&&S.t>.18?S.n+1:S.n)>=60){                 // skafandr
+    const ruka=(r,o)=>{if(o){g.strokeStyle=PA;g.lineWidth=9;cara(...ohyb(sx,sy+3,r[0],r[1],8,8))}g.strokeStyle=CA;g.lineWidth=6.2;cara(...ohyb(sx,sy+3,r[0],r[1],8,8))};
+    const noha=(r,o)=>{if(o){g.strokeStyle=PA;g.lineWidth=10;cara(...ohyb(1,by+5,r[0],r[1],8,8))}g.strokeStyle=CA;g.lineWidth=7.4;const q=ohyb(0,by,r[0],r[1],10.5,10);cara(...q);g.lineWidth=5;cara(q[4],q[5],q[4]+4,q[5])};
+    noha(n2);ruka(r2);
+    g.save();g.translate((sx)/2,(by+sy)/2);g.rotate(na);g.fillStyle='#8b8e95';g.strokeStyle=PA;g.lineWidth=1.5;g.beginPath();g.roundRect(-13,-10,9,18,3);g.fill();g.stroke();g.restore();
+    g.strokeStyle=CA;g.lineWidth=11.5;cara(0,by-1,sx,sy+4);noha(n1,1);
+    g.strokeStyle=YEL;g.lineWidth=2.4;g.lineCap='butt';cara(-5.5,by-3,6,by-3);g.lineCap='round';ruka(r1,1);
+    const hx=sx+2,hy=sy-7;g.fillStyle=CA;g.beginPath();g.arc(hx,hy,8.6,0,7);g.fill();
+    g.fillStyle=NOC;g.beginPath();g.ellipse(hx+3,hy+1,5,4.6,0,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1.2;g.beginPath();g.arc(hx+3,hy+1,2.8,-1.3,-.2);g.stroke();
+    g.fillStyle=YEL;g.strokeStyle=PA;g.lineWidth=1.4;g.beginPath();g.arc(hx,hy-4,8.2,Math.PI,0);g.lineTo(hx+12,hy-4);g.lineTo(hx-8.2,hy-4);g.closePath();g.fill();g.stroke()
+  }else{
   g.lineWidth=5;cara(...ohyb(0,by,n2[0],n2[1],11,11));g.lineWidth=4;cara(...ohyb(sx,sy+2,r2[0],r2[1],8,8));
   g.lineWidth=8;cara(0,by,sx,sy+2);
   g.lineWidth=5;cara(...ohyb(0,by,n1[0],n1[1],11,11));
   g.strokeStyle=PA;g.lineWidth=6.5;cara(...ohyb(sx,sy+2,r1[0],r1[1],8,8));g.strokeStyle=CA;g.lineWidth=4;cara(...ohyb(sx,sy+2,r1[0],r1[1],8,8));
   const hx=sx+2.5,hy=sy-7;g.fillStyle=CA;g.beginPath();g.arc(hx,hy,5,0,7);g.fill();
   g.fillStyle=YEL;g.lineWidth=1.6;g.beginPath();g.arc(hx,hy-1.5,6,Math.PI,0);g.lineTo(hx+9,hy-1.5);g.lineTo(hx-6,hy-1.5);g.closePath();g.fill();g.stroke();
+  }
   g.restore();
 }
 const obrys=(b,p)=>{g.fillStyle=b;g.beginPath();p.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fill();g.stroke()};
@@ -229,13 +241,13 @@ function nalet(y){
 const znak=[...document.querySelectorAll('header svg path,a.home svg path')].map(p=>new Path2D(p.getAttribute('d')));
 function strecha(y){
   planeta(1,86,y-190,46);
-  // vlajka stojí na střeše, pak ji chlapík vytáhne a mává s ní
+  // ve vakuu nefouká: vlajku drží nahoře tyčka a látka se hýbe, až když s ní chlapík mává
   let q=S.cil?Math.max(0,Math.min(1,(S.t-.8)/.5)):0;q=q*q*(3-2*q);
-  const uhel=S.cil&&S.t>1.3?Math.sin((S.t-1.3)*3.1)*(klid?0:.42):0,t=klid?0:S.cas*(q?6:4),v=[],z=(i,o)=>o+Math.sin(t-i*.45)*i*.28;
-  for(let i=0;i<=16;i++)v.push([2+i*5.6,z(i,-126)]);for(let i=16;i>=0;i--)v.push([2+i*5.6,z(i,-70)]);
+  const uhel=S.cil&&S.t>1.3?Math.sin((S.t-1.3)*3.1)*(klid?0:.42):0,t=klid?0:S.cas*(q?6:4),v=[],z=(i,o)=>o+Math.sin(t-i*.45)*i*.28*q;
+  for(let i=0;i<=16;i++)v.push([2+i*5.6,-126]);for(let i=16;i>=0;i--)v.push([2+i*5.6,z(i,-70)]);
   g.save();g.translate(212+(S.x+8-212)*q,y-22-(S.h+18)*q);g.rotate(uhel);
-  g.strokeStyle='#fff';g.lineWidth=4;g.lineCap='round';cara(0,22,0,-128);
-  g.lineWidth=1.5;obrys(YEL,v);g.translate(15,-115+Math.sin(t-4)*2);g.scale(.29,.29);g.fillStyle=INK;for(const p of znak)g.fill(p);g.restore()}
+  g.strokeStyle='#fff';g.lineWidth=4;g.lineCap='round';cara(0,22,0,-128);g.lineWidth=3;cara(0,-127,94,-127);
+  g.lineWidth=1.5;obrys(YEL,v);g.translate(15,-114+Math.sin(t-4)*q);g.scale(.29,.29);g.fillStyle=INK;for(const p of znak)g.fill(p);g.restore()}
 /* mává dál, i když už je venku závěrečný panel */
 function mavej(t){if(bezi||!S.cil)return;const d=Math.min(.05,Math.max(0,(t-pred)/1000));pred=t;krok(d);kresli();requestAnimationFrame(mavej)}
 function kresli(){
@@ -282,7 +294,7 @@ function stav(){$('patro').textContent=jmeno(S.n);$('rek').textContent=rek?'Reko
 let bezi=false,pred=0,zb=0,konT=0;
 function panel(){
   bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'.\u00a0patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
-  $('txt').textContent=S.max>=TOP?'Stavba je hotová, výš už to nejde. Klobouk dolů, tedy helmu.':S.max>=60?'Odtud už je dům dole sotva vidět. Na střeše čeká vlajka.':S.max>=44?'Karateka se uklonil. Vesmír je hned nad ním.':S.max>=30?'Padla noc a stavba běží dál. Co je asi ještě výš?':S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
+  $('txt').textContent=S.max>=TOP?'Stavba je hotová, výš už to nejde. Klobouk dolů. Helmu si tu radši nechte.':S.max>=60?'Odtud už je dům dole sotva vidět. Na střeše čeká vlajka.':S.max>=44?'Karateka se uklonil. Vesmír je hned nad ním.':S.max>=30?'Padla noc a stavba běží dál. Co je asi ještě výš?':S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
   $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
 function start(){if(bezi)return;const k=Math.min(0,cam);novy();cam=k;window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
 function smycka(t){
