@@ -14,3 +14,5 @@ Osobní web Martina Slance. Běží na GitHub Pages z větve `main`.
 | `fonts/` | Písmo Archivo |
 
 Do repozitáře nepatří žádná osobní data ani zálohy z trackerů.
+
+Po změně `tracker.js` nebo `tracker.css` změňte v obou trackerech číslo za `?v=`, jinak prohlížeče chvíli používají starou verzi.
