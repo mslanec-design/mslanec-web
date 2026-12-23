@@ -273,7 +273,7 @@ const jmeno=n=>n?n+'. patro':'Přízemí';
 function stav(){$('patro').textContent=jmeno(S.n);$('rek').textContent=rek?'Rekord: '+(rek+'. patro'):''}
 let bezi=false,pred=0,zb=0,konT=0;
 function panel(){
-  bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'. patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
+  bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'.\u00a0patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
   $('txt').textContent=S.max>=TOP?'Stavba je hotová, výš už to nejde. Klobouk dolů, tedy helmu.':S.max>=60?'Odtud už je dům dole sotva vidět. Na střeše čeká vlajka.':S.max>=44?'Karateka se uklonil. Vesmír je hned nad ním.':S.max>=30?'Padla noc a stavba běží dál. Co je asi ještě výš?':S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
   $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
 function start(){if(bezi)return;novy();window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
@@ -283,7 +283,7 @@ function smycka(t){
   while(zb>=1/120){krok(1/120);zb-=1/120;
     for(const k of konf){k.b+=420/120;k.x+=k.a/120;k.y+=k.b/120}
     if(hlT>0&&(hlT-=1/120)<=0)$('hl').textContent='';
-    const cil=S.n*FH+(S.st==='zeb'?FH*Math.min(1,S.t/.36):Math.min(0,S.h));if(S.st!=='pad')cam+=(cil-cam)*.05}
+    const cil=S.n*FH+(S.st==='zeb'?FH*Math.min(1,S.t/.36):Math.min(0,S.h))-(S.cil?VH*.25:0);if(S.st!=='pad')cam+=(cil-cam)*.05}
   konf=konf.filter(k=>k.y<-cam+VH);
   stav();kresli();
   if(S.st==='pad'&&S.t>.85||S.cil&&S.t>3.2)return panel();
