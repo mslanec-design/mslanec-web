@@ -2,6 +2,7 @@
  "name": "Zdraví Tracker",
  "short_name": "Zdraví",
  "start_url": "zdravi.html",
+ "scope": "zdravi.html",
  "display": "standalone",
  "background_color": "#f7faf9",
  "theme_color": "#dfe7e6",

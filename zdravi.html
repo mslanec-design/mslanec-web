@@ -26,7 +26,7 @@ const chybiVyska=P=>P.vyska?'Pro výpočet zapište potřebné hodnoty.':'Pro v�
 const chybi=t=>()=>`Pro výpočet zapište ${t} ve stejném dni.`;
 const cz=v=>v.toLocaleString('cs-CZ');
 Tracker({
-key:'zdravi-v1',profKey:'zdravi-profil',title:'Zdraví Tracker',
+file:'zdravi.html',key:'zdravi-v1',profKey:'zdravi-profil',title:'Zdraví Tracker',
 intro:'Váha, tlak, tep a další hodnoty na jednom místě. Co zapíšete, zůstane jen ve vašem prohlížeči.',
 fixProfile:p=>({pohlavi:'m',...(p&&typeof p==='object'?p:{})}),
 groups:[['m','Naměřené hodnoty'],['v','Dopočítané hodnoty']],

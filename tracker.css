@@ -87,6 +87,11 @@ dialog h2{margin-bottom:16px}
 .ir span{padding-right:11px;color:var(--soft);font-weight:400}
 .err{color:var(--red);font-weight:600;margin-top:14px}
 .err:empty{display:none}
+.how ol{padding-left:1.3em}
+.how li{margin-top:6px;padding-left:.2em}
+.how li::marker{font-weight:700}
+.how svg{vertical-align:-4px;margin:0 1px}
+.how ol+p{margin-top:12px}
 @media(min-width:900px){
 .wrap{padding-left:32px;padding-right:32px}
 .top{padding:26px 0 36px}

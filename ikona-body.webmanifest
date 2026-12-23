@@ -2,6 +2,7 @@
  "name": "Body Tracker",
  "short_name": "Body Tracker",
  "start_url": "bodytracker.html",
+ "scope": "bodytracker.html",
  "display": "standalone",
  "background_color": "#f7faf9",
  "theme_color": "#dfe7e6",

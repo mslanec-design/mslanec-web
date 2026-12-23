@@ -48,7 +48,7 @@ const M=(k,label,i)=>({k,label,unit:'cm',info:P=>[].concat(typeof i==='function'
 const prsa=P=>muz(P)?'Hrudník':'Prsa';
 const F=(k,label)=>({k,label,unit:'cm',min:10,max:250});
 Tracker({
-key:'body-tracker-v1',profKey:'body-tracker-profil',title:'Body Tracker',
+file:'bodytracker.html',key:'body-tracker-v1',profKey:'body-tracker-profil',title:'Body Tracker',
 intro:'Míry postavy a to, jak se v čase mění. Co zapíšete, zůstane jen ve vašem prohlížeči.',
 fixProfile:(p,rs)=>({...p,postava:p&&(p.postava==='m'||p.postava==='z')?p.postava:rs.some(r=>r.podprsa!=null)?'z':'m'}),
 figure:postava,
