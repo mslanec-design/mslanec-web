@@ -1,6 +1,6 @@
 {
- "name": "Body Tracker",
- "short_name": "Body Tracker",
+ "name": "Moje míry",
+ "short_name": "Moje míry",
  "start_url": "bodytracker.html",
  "scope": "bodytracker.html",
  "display": "standalone",

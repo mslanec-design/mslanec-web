@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Body Tracker | Martin Slanec</title>
+<title>Moje míry | Martin Slanec</title>
 <meta name="description" content="Zapisujte si míry postavy a sledujte, jak se mění. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
 <link rel="canonical" href="https://mslanec.cz/bodytracker.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
-<meta property="og:title" content="Body Tracker">
+<meta property="og:title" content="Moje míry">
 <meta property="og:description" content="Zapisujte si míry postavy a sledujte, jak se mění. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
 <meta property="og:url" content="https://mslanec.cz/bodytracker.html">
-<meta property="og:image" content="https://mslanec.cz/nahled-body.png">
+<meta property="og:image" content="https://mslanec.cz/nahled-body.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe7e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Body Tracker">
+<meta name="apple-mobile-web-app-title" content="Moje míry">
 <link rel="icon" href="ikona-body.png">
 <link rel="apple-touch-icon" href="ikona-body.png">
-<link rel="manifest" href="ikona-body.webmanifest?v=2">
+<link rel="manifest" href="ikona-body.webmanifest?v=4">
 <link rel="stylesheet" href="tracker.css?v=6673da90">
 </head>
 <body>
@@ -29,7 +29,7 @@
 <noscript><div class="wrap" style="padding:30px 20px">Aplikace potřebuje zapnutý JavaScript.</div></noscript>
 <footer><div class="wrap">Aplikace slouží k vlastnímu přehledu a nenahrazuje lékaře ani trenéra.</div></footer>
 <script src="instalace.js?v=672a44aa"></script>
-<script src="tracker.js?v=24f62df9"></script>
+<script src="tracker.js?v=fc06f355"></script>
 <script>
 /* Postava: polovina obrysu (x od osy, y shora), druhá strana je zrcadlově. */
 const TVAR={
@@ -59,7 +59,7 @@ const M=(k,label,i)=>({k,label,unit:'cm',info:P=>[].concat(typeof i==='function'
 const prsa=P=>muz(P)?'Hrudník':'Prsa';
 const F=(k,label)=>({k,label,unit:'cm',min:10,max:250});
 Tracker({
-file:'bodytracker.html',key:'body-tracker-v1',profKey:'body-tracker-profil',title:'Body Tracker',
+file:'bodytracker.html',key:'body-tracker-v1',profKey:'body-tracker-profil',title:'Moje míry',
 intro:'Míry postavy a to, jak se v čase mění. Co zapíšete, zůstane jen ve vašem prohlížeči.',
 fixProfile:(p,rs)=>({...p,postava:p&&(p.postava==='m'||p.postava==='z')?p.postava:rs.some(r=>r.podprsa!=null)?'z':'m'}),
 figure:postava,

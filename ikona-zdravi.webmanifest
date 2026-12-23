@@ -1,6 +1,6 @@
 {
- "name": "Zdraví Tracker",
- "short_name": "Zdraví Tracker",
+ "name": "Moje zdraví",
+ "short_name": "Moje zdraví",
  "start_url": "zdravi.html",
  "scope": "zdravi.html",
  "display": "standalone",

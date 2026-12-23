@@ -1,4 +1,4 @@
-/* Společný základ pro Zdraví Tracker a Body Tracker. Data zůstávají jen v prohlížeči. */
+/* Společný základ pro Moje zdraví a Moje míry. Data zůstávají jen v prohlížeči. */
 function Tracker(C){
 'use strict';
 const $=(s,e=document)=>e.querySelector(s), app=$('#app');

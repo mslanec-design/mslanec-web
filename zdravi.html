@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zdraví Tracker | Martin Slanec</title>
+<title>Moje zdraví | Martin Slanec</title>
 <meta name="description" content="Zapisujte si váhu, tlak, tep a další hodnoty a sledujte jejich vývoj. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
 <link rel="canonical" href="https://mslanec.cz/zdravi.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
-<meta property="og:title" content="Zdraví Tracker">
+<meta property="og:title" content="Moje zdraví">
 <meta property="og:description" content="Zapisujte si váhu, tlak, tep a další hodnoty a sledujte jejich vývoj. Bez registrace, údaje zůstávají ve vašem prohlížeči.">
 <meta property="og:url" content="https://mslanec.cz/zdravi.html">
-<meta property="og:image" content="https://mslanec.cz/nahled-zdravi.png">
+<meta property="og:image" content="https://mslanec.cz/nahled-zdravi.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe7e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Zdraví Tracker">
+<meta name="apple-mobile-web-app-title" content="Moje zdraví">
 <link rel="icon" href="ikona-zdravi.png">
 <link rel="apple-touch-icon" href="ikona-zdravi.png">
-<link rel="manifest" href="ikona-zdravi.webmanifest?v=3">
+<link rel="manifest" href="ikona-zdravi.webmanifest?v=4">
 <link rel="stylesheet" href="tracker.css?v=6673da90">
 </head>
 <body>
@@ -29,7 +29,7 @@
 <noscript><div class="wrap" style="padding:30px 20px">Aplikace potřebuje zapnutý JavaScript.</div></noscript>
 <footer><div class="wrap">Aplikace slouží k vlastnímu přehledu. Neurčuje diagnózu a nenahrazuje lékaře.</div></footer>
 <script src="instalace.js?v=672a44aa"></script>
-<script src="tracker.js?v=24f62df9"></script>
+<script src="tracker.js?v=fc06f355"></script>
 <script>
 const div=(a,b)=>a==null||b==null?null:a/b, r2=(v,d)=>v==null||!isFinite(v)?null:+v.toFixed(d);
 const vyska=P=>P.vyska||null, zena=P=>P.pohlavi==='z';
@@ -37,7 +37,7 @@ const chybiVyska=P=>P.vyska?'Pro výpočet zapište potřebné hodnoty.':'Pro v�
 const chybi=t=>()=>`Pro výpočet zapište ${t} ve stejném dni.`;
 const cz=v=>v.toLocaleString('cs-CZ');
 Tracker({
-file:'zdravi.html',key:'zdravi-v1',profKey:'zdravi-profil',title:'Zdraví Tracker',
+file:'zdravi.html',key:'zdravi-v1',profKey:'zdravi-profil',title:'Moje zdraví',
 intro:'Váha, tlak, tep a další hodnoty na jednom místě. Co zapíšete, zůstane jen ve vašem prohlížeči.',
 fixProfile:p=>({pohlavi:'m',...(p&&typeof p==='object'?p:{})}),
 groups:[['m','Naměřené hodnoty'],['v','Dopočítané hodnoty']],
