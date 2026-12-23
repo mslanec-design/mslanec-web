@@ -1,7 +1,7 @@
 /* Aby nástroje na mslanec.cz fungovaly i bez internetu.
    S připojením se vždycky bere čerstvá verze, bez něj uložená kopie. */
-const SKLAD='mslanec-2';
-const SOUBORY=['/','/kalkulacka.html','/prevodnik.html','/zdravi.html','/bodytracker.html','/reporty.html','/roi-kalkulator.html','/tracker.css','/tracker.js','/instalace.js',
+const SKLAD='mslanec-3';
+const SOUBORY=['/','/kalkulacka.html','/prevodnik.html','/zdravi.html','/bodytracker.html','/reporty.html','/roi-kalkulator.html','/kondice.html','/tracker.css','/tracker.js','/instalace.js',
  '/martin-slanec.jpg','/fonts/archivo-latin.woff2','/fonts/archivo-latin-ext.woff2'];
 const klic=u=>{const p=new URL(u,location.origin).pathname;return p==='/index.html'?'/':p};
 self.addEventListener('install',e=>{self.skipWaiting();
