@@ -93,24 +93,26 @@ function krok(dt){
     return}
   if(S.st==='pad'){S.t+=dt;S.v-=G(S.n)*dt;if(S.t<.55)S.h+=S.v*dt;return}
   if(S.st!=='beh')return;
-  S.x+=d*rych(S.n)*dt;S.faze+=dt*rych(S.n)/9.4;S.buf-=dt;
+  if(S.h>-5)S.x+=d*rych(S.n)*dt;                           // kdo se propadne, padá rovně dolů
+  S.faze+=dt*rych(S.n)/9.4;S.buf-=dt;
   if(S.n===22&&!S.princ&&S.x>150&&S.x<215){S.princ=true;hlaska('Princezna má klíče');ton(784,.1);setTimeout(()=>ton(1046,.2),110)}
   if(S.n===44&&!S.kara&&S.x<270){S.kara=S.cas;hlaska('Karateka se klaní');ton(196,.5,98)}
   if(S.n===TOP&&S.x>=202){S.cil=true;S.st='stoj';S.t=0;S.h=0;return}
   const o=patro(S.n),dira=o.find(q=>q.t==='dira'&&Math.abs(S.x-q.x)<q.w/2-3);
-  const zem=S.h<=0&&!dira;
+  const zem=S.h<=0&&S.h>-5&&!dira;
   S.coy=zem?.07:S.coy-dt;
   if(S.buf>0&&S.coy>0&&S.v<=0){S.v=V0(S.n);S.h=Math.max(S.h,.1);S.buf=S.coy=0;S.let=true;ton(300,.09,520)}
   else if(!zem||S.v>0){S.v-=G(S.n)*dt;S.h+=S.v*dt;
-    if(S.h<=0&&!dira&&S.v<0){if(S.h>-14){S.h=0;S.v=0;S.let=false}}
-    if(S.h<-FH+T){S.n--;S.h+=FH;S.let=true;ton(220,.12,140)}
+    if(S.h<=0&&!dira&&S.v<0){if(S.h>-5){S.h=0;S.v=0;S.let=false}}
+    if(S.h<-FH+T){S.n--;S.h+=FH;S.let=true;S.ochr=1;ton(220,.12,140)}
   }else{S.h=0;S.v=0;S.let=false}
-  for(const q of patro(S.n)){
+  if(S.ochr>0)S.ochr-=dt;                                  // po pádu chvíli nic nezraní
+  else for(const q of patro(S.n)){
     if(q.t==='hrot'&&Math.abs(S.x-q.x)<13&&S.h<11&&S.h>-9){S.v=170;return konec()}
     if(q.t==='hak'&&S.h>12&&Math.abs(S.x-hakx(q))<11){S.v=0;return konec()}
   }
   const e=smer(S.n);
-  if(e>0?S.x>=R:S.x<=L){if(S.h>-12){S.x=e>0?R:L;S.st='zeb';S.t=0;S.h=Math.max(0,S.h);S.z=S.h}}
+  if(e>0?S.x>=R:S.x<=L){if(S.h>-5){S.x=e>0?R:L;S.st='zeb';S.t=0;S.h=Math.max(0,S.h);S.z=S.h}}
 }
 const hakx=q=>q.x+Math.sin(S.cas*2+q.f)*3;
 /* ── kreslení ── */
@@ -126,7 +128,7 @@ const ohyb=(x,y,a,b,l1,l2)=>{const kx=x+Math.sin(a)*l1,ky=y+Math.cos(a)*l1;retur
 function muz(){
   const y=-(S.n*FH+(S.st==='zeb'?S.z+(FH-S.z)*Math.min(1,S.t/.36):S.h)),sm=smer(S.n);
   barvy(S.st==='zeb'&&S.t>.18?S.n+1:S.n);
-  g.save();g.translate(S.x,y);g.scale(sm,1);
+  g.save();if(S.ochr>0&&Math.floor(S.ochr*12)%2)g.globalAlpha=.35;g.translate(S.x,y);g.scale(sm,1);
   if(S.st==='pad')g.rotate(-Math.min(1.5,S.t*4));
   g.lineCap=g.lineJoin='round';g.strokeStyle=CA;
   const f=S.faze;let n1,n2,r1,r2,na=.2,by=-21;
