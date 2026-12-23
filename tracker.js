@@ -28,12 +28,12 @@ const VPLOSE=matchMedia('(display-mode:standalone)').matches||navigator.standalo
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const ANDROID=/Android/.test(navigator.userAgent);
 let instalace=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalace=e});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalace=e;if(dlg.open&&$('.how',dlg)){dlg.close();openPwa()}});
 const SDILET='<svg width="17" height="21" viewBox="0 0 17 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5H2v11.6h13V7.5h-3.5M8.5 13V1.6M4.9 5l3.6-3.6L12.1 5"/></svg>';
 function openPwa(){
   const i=`<h3>iPhone</h3><ol><li>Otevřete tuhle stránku v Safari. Uvnitř Facebooku nebo LinkedInu to nejde.</li><li>Klepněte na Sdílet ${SDILET}. Když ho nevidíte, je schovaný pod třemi tečkami.</li><li>Vyberte <b>Přidat na plochu</b>. Bývá níž v nabídce.</li><li>Otevírání jako webová aplikace nechte zapnuté a klepněte na <b>Přidat</b>.</li></ol>
    <p><b>Zapisovat začněte až v aplikaci na ploše.</b> Má vlastní úložiště a měření ze Safari v ní neuvidíte.${recs.length?' Ta, která už tu máte, přenesete zálohou: dole na stránce ji stáhněte a v aplikaci na ploše nahrajte.':' Kdybyste nějaká měli, přenesete je zálohou.'}</p>`;
-  const a=`<h3>Android</h3>${instalace?'<p>Stačí jedno klepnutí a potvrdit.</p><p style="margin-top:10px"><button type="button" class="btn p" data-inst>Přidat na plochu</button></p>':'<ol><li>Otevřete tuhle stránku v Chromu.</li><li>Klepněte vpravo nahoře na tři tečky.</li><li>Vyberte <b>Přidat na plochu</b> a potvrďte.</li></ol>'}`;
+  const a=`<h3>Android</h3>${instalace?'<p>Stačí jedno klepnutí a potvrdit.</p><p style="margin-top:10px"><button type="button" class="btn p" data-inst>Nainstalovat</button></p>':'<ol><li>Otevřete tuhle stránku v Chromu.</li><li>Klepněte na tři tečky. Podle telefonu jsou nahoře, nebo dole.</li><li>Vyberte <b>Nainstalovat a vytvořit zástupce</b>. Někde se položka jmenuje <b>Přidat na plochu</b>.</li><li>Zvolte <b>Nainstalovat</b> a potvrďte.</li></ol>'}`;
   dlg.innerHTML=`<h2>Aplikace ve vašem telefonu</h2><p>Přidejte si ${C.title} na plochu. Bude mít vlastní ikonu a otevře se jako běžná aplikace. Nic se nestahuje z obchodu.${IOS||ANDROID?'':' V telefonu otevřete <b>mslanec.cz/'+C.file+'</b>.'}</p><div class="how">${IOS?i:ANDROID?a:i+a}</div><div class="acts"><button type="button" class="btn" data-x>Zavřít</button></div>`;
   const b=$('[data-inst]',dlg);if(b)b.onclick=async()=>{const p=instalace;instalace=null;dlg.close();p.prompt()};
   dlg.showModal();dlg.scrollTop=0;
