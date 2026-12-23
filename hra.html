@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přes stavbu | Martin Slanec</title>
+<meta name="description" content="Malá hra na jeden prst. Kolik pater vyběhnete?">
+<link rel="canonical" href="https://mslanec.cz/hra.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Přes stavbu">
+<meta property="og:description" content="Malá hra na jeden prst. Kolik pater vyběhnete?">
+<meta property="og:url" content="https://mslanec.cz/hra.html">
+<meta property="og:image" content="https://mslanec.cz/nahled-hra.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-49.1 -64.8 239.6 239.6'%3E%3Cpath fill='%23fc0' d='M-49.1 -64.8h239.6v239.6h-239.6z'/%3E%3Cpath fill='%2317181a' d='M22.0 32.7L-9.1 110.0L9.1 110.0L37.7 39.2L38.3 37.8L39.0 36.4L39.8 35.0L40.7 33.6L41.7 32.2L42.8 30.8L43.9 29.5L45.2 28.2L46.5 26.9L47.8 25.7L49.2 24.5L50.7 23.4L52.2 22.4L53.7 21.5L55.3 20.6L56.8 19.8L58.4 19.2L59.9 18.6L61.5 18.1L63.0 17.7L64.4 17.3L65.8 17.1L67.2 17.0L68.5 17.0L69.7 17.0L70.8 17.1L71.8 17.3L72.8 17.5L73.6 17.8L74.3 18.2L75.0 18.5L75.6 18.9L76.1 19.4L76.6 19.8L77.0 20.3L77.3 20.9L77.7 21.5L77.9 22.1L78.2 22.9L78.3 23.7L78.5 24.6L78.5 25.5L78.5 26.6L78.4 27.7L78.2 28.9L77.9 30.1L77.5 31.4L76.9 32.9L45.8 110.0L88.0 110.0L94.8 93.0L71.0 93.0L92.7 39.2L93.3 37.8L94.0 36.4L94.8 35.0L95.7 33.6L96.7 32.2L97.8 30.8L98.9 29.5L100.2 28.2L101.5 26.9L102.8 25.7L104.2 24.5L105.7 23.4L107.2 22.4L108.7 21.5L110.3 20.6L111.8 19.8L113.4 19.2L114.9 18.6L116.5 18.1L118.0 17.7L119.4 17.3L120.8 17.1L122.2 17.0L123.5 17.0L124.7 17.0L125.8 17.1L126.8 17.3L127.8 17.5L128.6 17.8L129.3 18.2L130.0 18.5L130.6 18.9L131.1 19.4L131.6 19.8L132.0 20.3L132.3 20.9L132.7 21.5L132.9 22.1L133.2 22.9L133.3 23.7L133.5 24.6L133.5 25.5L133.5 26.6L133.4 27.7L133.2 28.9L132.9 30.1L132.5 31.4L131.9 32.9L100.8 110.0L143.0 110.0L149.8 93.0L126.0 93.0L147.8 39.0L148.6 36.9L149.3 34.6L149.8 32.3L150.2 30.0L150.5 27.7L150.5 25.3L150.4 23.0L150.1 20.7L149.6 18.5L148.9 16.3L148.0 14.2L147.0 12.2L145.7 10.2L144.2 8.4L142.6 6.8L140.8 5.3L138.9 4.0L136.9 2.9L134.8 2.0L132.7 1.2L130.4 0.7L128.1 0.3L125.8 0.0L123.3 0.0L121.1 0.0L118.7 0.3L116.3 0.6L114.0 1.1L111.6 1.8L109.3 2.5L106.9 3.4L104.6 4.4L102.4 5.6L100.1 6.8L98.0 8.1L95.8 9.6L93.8 11.1L92.2 12.4L90.7 10.2L89.2 8.4L87.6 6.8L85.8 5.3L83.9 4.0L81.9 2.9L79.8 2.0L77.7 1.2L75.4 0.7L73.1 0.3L70.8 0.0L68.6 0.0L66.1 0.0L63.7 0.3L61.3 0.6L59.0 1.1L56.6 1.8L54.3 2.5L51.9 3.4L49.6 4.4L47.4 5.6L45.1 6.8L43.0 8.1L40.8 9.6L38.8 11.1L36.8 12.7L34.9 14.5L33.0 16.3L31.3 18.1L29.6 20.0L28.1 22.0L26.6 24.1L25.3 26.2L24.0 28.4L22.9 30.5Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tracker.css?v=e7de6bdc">
+<meta name="robots" content="noindex">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--yel);overscroll-behavior:none}
+main{flex:1;min-height:0;position:relative;display:flex;justify-content:center;overflow:hidden}
+canvas{display:block;height:100%;width:100%;max-width:470px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+.stav{position:absolute;top:12px;left:50%;width:min(100%,470px);transform:translateX(-50%);padding:0 22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-variant-numeric:tabular-nums}
+.stav b,.stav span:not(:empty){background:var(--ink);color:#fff;padding:5px 11px}.stav b{background:var(--yel);color:var(--ink);border:1.5px solid var(--ink);font-size:1.1rem}
+.hlaska{position:absolute;top:21%;left:50%;transform:translateX(-50%) rotate(-2deg);width:max-content;max-width:90%;background:var(--ink);color:var(--yel);padding:8px 18px 10px;font-size:1.7rem;font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;pointer-events:none}.hlaska:empty{display:none}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,470px);background:var(--ink);color:#fff;padding:26px 22px 30px}
+.panel[hidden]{display:none}
+.panel h1{font-size:1.9rem;line-height:1.08}.panel p{margin:10px 0 18px;max-width:40ch}
+.akce{display:flex;flex-wrap:wrap;gap:10px}.panel .btn{border-color:#fff;color:#fff;background:none}.panel .btn.p{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.panel :focus-visible{outline-color:#fff}
+@media(max-height:480px){header{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="home" href="/" aria-label="Martin Slanec, úvodní stránka"><svg viewBox="-9.2 0 241.4 110" aria-hidden="true"><path fill="#fff" d="M22.06 32.71L-9.17 110.00L9.17 110.00L37.73 39.29L38.38 37.81L39.08 36.42L39.88 35.02L40.77 33.62L41.75 32.23L42.82 30.86L43.98 29.51L45.21 28.20L46.50 26.94L47.86 25.73L49.28 24.57L50.74 23.48L52.24 22.46L53.77 21.52L55.32 20.66L56.87 19.89L58.43 19.20L59.98 18.61L61.51 18.11L63.01 17.70L64.47 17.39L65.88 17.17L67.22 17.05L68.50 17.00L69.71 17.04L70.83 17.16L71.86 17.34L72.80 17.58L73.64 17.87L74.39 18.21L75.06 18.58L75.65 18.98L76.17 19.41L76.63 19.87L77.03 20.37L77.39 20.91L77.71 21.51L77.98 22.17L78.21 22.90L78.39 23.71L78.50 24.60L78.55 25.57L78.52 26.62L78.41 27.74L78.21 28.93L77.91 30.18L77.51 31.48L76.97 32.93L45.83 110.00L88.00 110.00L94.87 93.00L71.04 93.00L92.73 39.29L93.38 37.81L94.08 36.42L94.88 35.02L95.77 33.62L96.75 32.23L97.82 30.86L98.98 29.51L100.21 28.20L101.50 26.94L102.86 25.73L104.28 24.57L105.74 23.48L107.24 22.46L108.77 21.52L110.32 20.66L111.87 19.89L113.43 19.20L114.98 18.61L116.51 18.11L118.01 17.70L119.47 17.39L120.88 17.17L122.22 17.05L123.50 17.00L124.71 17.04L125.83 17.16L126.86 17.34L127.80 17.58L128.64 17.87L129.39 18.21L130.06 18.58L130.65 18.98L131.17 19.41L131.63 19.87L132.03 20.37L132.39 20.91L132.71 21.51L132.98 22.17L133.21 22.90L133.39 23.71L133.50 24.60L133.55 25.57L133.52 26.62L133.41 27.74L133.21 28.93L132.91 30.18L132.51 31.48L131.97 32.93L100.83 110.00L143.00 110.00L149.87 93.00L126.04 93.00L147.82 39.07L148.62 36.92L149.32 34.64L149.87 32.34L150.26 30.03L150.50 27.70L150.56 25.39L150.45 23.08L150.15 20.79L149.66 18.55L148.98 16.35L148.09 14.23L147.01 12.20L145.74 10.28L144.28 8.49L142.66 6.86L140.89 5.39L138.99 4.09L136.98 2.98L134.88 2.04L132.70 1.29L130.46 0.72L128.18 0.31L125.86 0.07L123.37 0.00L121.15 0.07L118.77 0.30L116.39 0.67L114.02 1.17L111.65 1.81L109.30 2.58L106.97 3.47L104.67 4.48L102.40 5.61L100.18 6.85L98.00 8.19L95.88 9.63L93.82 11.17L92.20 12.49L90.74 10.28L89.28 8.49L87.66 6.86L85.89 5.39L83.99 4.09L81.98 2.98L79.88 2.04L77.70 1.29L75.46 0.72L73.18 0.31L70.86 0.07L68.65 0.00L66.15 0.07L63.77 0.30L61.39 0.67L59.02 1.17L56.65 1.81L54.30 2.58L51.97 3.47L49.67 4.48L47.40 5.61L45.18 6.85L43.00 8.19L40.88 9.63L38.82 11.17L36.82 12.79L34.91 14.50L33.07 16.30L31.32 18.16L29.66 20.09L28.10 22.09L26.65 24.14L25.31 26.25L24.09 28.40L22.99 30.59Z"/><path fill="#fc0" d="M225.41 17.00L232.28 0.00L196.46 0.00L194.51 0.06L192.43 0.26L190.34 0.58L188.26 1.03L186.19 1.59L184.14 2.26L182.11 3.03L180.11 3.91L178.14 4.89L176.20 5.97L174.31 7.13L172.47 8.38L170.68 9.72L168.95 11.13L167.29 12.62L165.69 14.17L164.17 15.79L162.73 17.47L161.38 19.20L160.12 20.99L158.95 22.83L157.88 24.70L156.92 26.62L156.06 28.57L155.33 30.55L154.72 32.55L154.23 34.58L153.88 36.62L153.68 38.68L153.62 40.74L153.72 42.79L153.99 44.83L154.42 46.84L155.04 48.81L155.83 50.72L156.81 52.55L157.96 54.28L159.27 55.89L160.73 57.36L162.32 58.68L164.03 59.85L165.83 60.85L167.71 61.68L169.66 62.35L171.65 62.87L173.68 63.23L175.73 63.44L177.67 63.50L183.67 63.50L184.73 63.54L185.59 63.62L186.36 63.76L187.05 63.94L187.66 64.15L188.20 64.39L188.66 64.64L189.05 64.91L189.39 65.19L189.69 65.49L189.95 65.82L190.19 66.17L190.40 66.56L190.58 67.00L190.74 67.51L190.86 68.08L190.95 68.73L190.98 69.44L190.96 70.23L190.87 71.09L190.72 72.01L190.48 72.98L190.17 74.01L189.78 75.07L189.30 76.16L188.74 77.27L188.10 78.40L187.38 79.53L186.59 80.65L185.72 81.76L184.78 82.86L183.78 83.92L182.73 84.95L181.62 85.94L180.47 86.88L179.28 87.76L178.06 88.59L176.82 89.36L175.56 90.06L174.30 90.68L173.04 91.24L171.79 91.72L170.56 92.12L169.36 92.44L168.20 92.69L167.08 92.86L166.02 92.96L164.88 93.00L149.87 93.00L143.00 110.00L165.16 110.00L167.10 109.94L169.19 109.74L171.27 109.42L173.35 108.97L175.42 108.41L177.47 107.74L179.50 106.97L181.51 106.09L183.48 105.11L185.41 104.03L187.30 102.87L189.14 101.62L190.93 100.28L192.66 98.87L194.32 97.38L195.92 95.83L197.44 94.21L198.88 92.53L200.23 90.80L201.50 89.01L202.67 87.17L203.73 85.30L204.70 83.38L205.55 81.43L206.28 79.45L206.90 77.45L207.38 75.42L207.73 73.38L207.94 71.32L207.99 69.26L207.89 67.21L207.63 65.17L207.19 63.16L206.57 61.19L205.78 59.28L204.80 57.45L203.66 55.72L202.35 54.11L200.89 52.64L199.29 51.32L197.59 50.15L195.78 49.15L193.90 48.32L191.96 47.65L189.96 47.13L187.94 46.77L185.88 46.56L183.95 46.50L177.95 46.50L176.88 46.46L176.03 46.38L175.25 46.24L174.56 46.06L173.95 45.85L173.42 45.61L172.96 45.36L172.56 45.09L172.22 44.81L171.92 44.51L171.66 44.18L171.43 43.83L171.22 43.44L171.03 43.00L170.87 42.49L170.75 41.92L170.67 41.27L170.63 40.56L170.65 39.77L170.74 38.91L170.90 37.99L171.13 37.02L171.44 35.99L171.84 34.93L172.31 33.84L172.87 32.73L173.51 31.60L174.23 30.47L175.03 29.35L175.90 28.24L176.83 27.14L177.83 26.08L178.89 25.05L179.99 24.06L181.15 23.12L182.33 22.24L183.55 21.41L184.80 20.64L186.05 19.94L187.31 19.32L188.57 18.76L189.82 18.28L191.05 17.88L192.25 17.56L193.41 17.31L194.53 17.14L195.59 17.04L196.73 17.00Z"/></svg><span>Martin Slanec</span></a></div></header>
+<main>
+<canvas id="c" tabindex="0" role="img" aria-label="Hra: postavička běží po patrech stavby, klepnutím nebo mezerníkem skáče"></canvas>
+<p class="stav"><b id="patro">Přízemí</b><span id="rek"></span></p>
+<p class="hlaska" id="hl" role="status"></p>
+<div class="panel" id="panel">
+<h1 id="nad">Přes stavbu</h1>
+<p id="txt">Vyběhněte co nejvýš. Klepnutím skáčete přes díry a armaturu. Pod hákem neskákejte.</p>
+<div class="akce"><button type="button" class="btn p" id="go">Hrát</button><button type="button" class="btn" id="zv" aria-pressed="false">Zapnout zvuk</button></div>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');
+const INK='#17181a',YEL='#ffcc00',GR='#c9cbcf';
+const W=360,FH=98,T=8,L=26,R=334,G=933,V0=280;           // rozměry stavby a skok
+const klid=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HLASKY={5:'Základy drží',10:'Hrubá stavba',15:'Okna jsou tam',22:'Kolaudace!',30:'To už je mrakodrap',40:'Dejte si pauzu'};
+let rek=0;try{rek=+localStorage.getItem('hra-rekord')||0}catch(e){}
+let S,F,cam=0,zvuk=false,ac=null,konf=[],hlT=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* ── patra ── */
+function patro(n){
+  if(F[n])return F[n];
+  const dole=n?patro(n-1):[],o=[];
+  const poc=n<4?1:n<14?2:Math.random()<.45?3:2,xs=poc===1?[180]:poc===2?[112,248]:[84,180,276];
+  xs.forEach((x0,i)=>{
+    let t;const r=Math.random();
+    if(poc===3)t=i===1?'hak':r<.5?'dira':'hrot';
+    else t=n===0?'hrot':n===1?'dira':n>=3&&r<.26?'hak':r<.64?'dira':'hrot';
+    let x=x0;
+    for(let k=0;k<30;k++){x=x0+rnd(-1,1)*(poc===1?70:poc===2?22:7);if(t!=='dira'||dole.every(d=>d.t==='hak'||Math.abs(d.x-x)>34))break;if(k===29)t='hrot'}
+    o.push({t,x,w:t==='dira'?32+Math.min(n,20)*.4:18,f:rnd(0,6)});
+  });
+  return F[n]=o;
+}
+const smer=n=>n%2?-1:1,rych=n=>118+Math.min(n,22)*2.5;
+function novy(){F=[];S={n:0,x:L,h:0,v:0,st:'beh',t:0,faze:0,max:0,buf:0,coy:0,cas:0,hotovo:false};cam=0;konf=[];hlaska('')}
+/* ── hra ── */
+function skok(){if(S.st==='beh')S.buf=.13}
+function konec(){S.st='pad';S.t=0;ton(150,.25,60);
+  if(S.max>rek){rek=S.max;S.novy=true;try{localStorage.setItem('hra-rekord',rek)}catch(e){}}}
+function krok(dt){
+  S.cas+=dt;const d=smer(S.n);
+  if(S.st==='zeb'){S.t+=dt;const k=S.t/.36;S.faze+=dt*14;
+    if(k>=1){S.n++;S.st='beh';S.h=0;S.v=0;S.x=d>0?R:L;
+      if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);if(S.n===22)kolaudace()}}}
+    return}
+  if(S.st==='pad'){S.t+=dt;S.v-=G*dt;if(S.t<.55)S.h+=S.v*dt;return}
+  if(S.st!=='beh')return;
+  S.x+=d*rych(S.n)*dt;S.faze+=dt*rych(S.n)/9.4;S.buf-=dt;
+  const o=patro(S.n),dira=o.find(q=>q.t==='dira'&&Math.abs(S.x-q.x)<q.w/2-3);
+  const zem=S.h<=0&&!dira;
+  S.coy=zem?.07:S.coy-dt;
+  if(S.buf>0&&S.coy>0&&S.v<=0){S.v=V0;S.h=Math.max(S.h,.1);S.buf=S.coy=0;S.let=true;ton(300,.09,520)}
+  else if(!zem||S.v>0){S.v-=G*dt;S.h+=S.v*dt;
+    if(S.h<=0&&!dira&&S.v<0){if(S.h>-14){S.h=0;S.v=0;S.let=false}}
+    if(S.h<-FH+T){S.n--;S.h+=FH;S.let=true;ton(220,.12,140)}
+  }else{S.h=0;S.v=0;S.let=false}
+  for(const q of patro(S.n)){
+    if(q.t==='hrot'&&Math.abs(S.x-q.x)<13&&S.h<11&&S.h>-9){S.v=170;return konec()}
+    if(q.t==='hak'&&S.h>12&&Math.abs(S.x-hakx(q))<11){S.v=0;return konec()}
+  }
+  const e=smer(S.n);
+  if(e>0?S.x>=R:S.x<=L){if(S.h>-12){S.x=e>0?R:L;S.st='zeb';S.t=0;S.h=Math.max(0,S.h);S.z=S.h}}
+}
+const hakx=q=>q.x+Math.sin(S.cas*2+q.f)*3;
+/* ── kreslení ── */
+let K=1,VH=600;
+function velikost(){const b=c.getBoundingClientRect(),p=Math.min(3,devicePixelRatio||1);c.width=b.width*p;c.height=b.height*p;K=c.width/W;VH=c.height/K}
+const cara=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
+const ohyb=(x,y,a,b,l1,l2)=>{const kx=x+Math.sin(a)*l1,ky=y+Math.cos(a)*l1;return[x,y,kx,ky,kx+Math.sin(b)*l2,ky+Math.cos(b)*l2]};
+function muz(){
+  const y=-(S.n*FH+(S.st==='zeb'?S.z+(FH-S.z)*Math.min(1,S.t/.36):S.h)),sm=smer(S.n);
+  g.save();g.translate(S.x,y);g.scale(sm,1);
+  if(S.st==='pad')g.rotate(-Math.min(1.5,S.t*4));
+  g.lineCap=g.lineJoin='round';g.strokeStyle=INK;
+  const f=S.faze;let n1,n2,r1,r2,na=.2,by=-21;
+  if(S.st==='zeb'){const s=Math.sin(f);na=0;n1=[.5+s*.5,-.3-s*.2];n2=[.5-s*.5,-.3+s*.2];r1=[2.6+s*.35,2.9];r2=[2.6-s*.35,2.9]}
+  else if(S.let||S.st==='pad'){n1=[1.25,.75];n2=[-1.05,-1.35];r1=[1.5,2];r2=[-1.3,-.7];na=.28;by=-23}
+  else if(S.st==='stoj'){n1=[.12,.05];n2=[-.12,-.15];r1=[.2,.4];r2=[-.2,0];na=.03}
+  else{const s=Math.sin(f),s2=-s,k=a=>Math.max(0,Math.cos(a))*1.35+.12;
+    n1=[s*.85+.12,s*.85+.12-k(f)];n2=[s2*.85+.12,s2*.85+.12-k(f+Math.PI)];
+    r1=[-s*.9,-s*.9+1.15];r2=[s*.9,s*.9+1.15];by=-21-Math.abs(Math.cos(f))*1.8}
+  const sx=Math.sin(na)*17,sy=by-Math.cos(na)*16;
+  g.lineWidth=5;cara(...ohyb(0,by,n2[0],n2[1],11,11));g.lineWidth=4;cara(...ohyb(sx,sy+2,r2[0],r2[1],8,8));
+  g.lineWidth=8;cara(0,by,sx,sy+2);
+  g.lineWidth=5;cara(...ohyb(0,by,n1[0],n1[1],11,11));
+  g.strokeStyle='#fff';g.lineWidth=6.5;cara(...ohyb(sx,sy+2,r1[0],r1[1],8,8));g.strokeStyle=INK;g.lineWidth=4;cara(...ohyb(sx,sy+2,r1[0],r1[1],8,8));
+  const hx=sx+2.5,hy=sy-7;g.fillStyle=INK;g.beginPath();g.arc(hx,hy,5,0,7);g.fill();
+  g.fillStyle=YEL;g.lineWidth=1.6;g.beginPath();g.arc(hx,hy-1.5,6,Math.PI,0);g.lineTo(hx+9,hy-1.5);g.lineTo(hx-6,hy-1.5);g.closePath();g.fill();g.stroke();
+  g.restore();
+}
+function kresli(){
+  g.setTransform(K,0,0,K,0,0);g.fillStyle=YEL;g.fillRect(0,0,W,VH);
+  g.translate(0,VH*.7+cam);
+  const od=Math.max(0,Math.floor((cam-VH*.3)/FH)-1),po=Math.ceil((cam+VH*.7)/FH)+1,sviti=S.hotovo;
+  g.lineWidth=1.5;
+  for(let n=od;n<=po;n++){
+    const y=-n*FH,o=patro(n),s=smer(n);
+    g.fillStyle='#fff';g.fillRect(8,y-FH,W-16,FH);
+    for(const x of[62,154,246]){g.fillStyle=sviti?YEL:n<=S.n?GR:'#ececea';g.fillRect(x,y-FH+T+16,52,34);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(x,y-FH+T+16,52,34);cara(x+26,y-FH+T+16,x+26,y-FH+T+50)}
+  }
+  for(let n=od;n<=po;n++){
+    const y=-n*FH,o=patro(n),s=smer(n);
+    g.fillStyle=INK;let x=4;
+    for(const d of o.filter(q=>q.t==='dira').sort((a,b)=>a.x-b.x)){g.fillRect(x,y,d.x-d.w/2-x,T);x=d.x+d.w/2}
+    g.fillRect(x,y,W-4-x,T);
+    for(const xx of[8,W-8]){g.fillRect(xx-2,y-FH,4,FH)}
+    const zx=s>0?R:L;g.strokeStyle=INK;g.lineWidth=2;cara(zx-8,y,zx-8,y-FH-12);cara(zx+8,y,zx+8,y-FH-12);
+    for(let i=1;i<11;i++)cara(zx-8,y-i*10,zx+8,y-i*10);
+    for(const q of o){
+      if(q.t==='hrot'){g.fillStyle=INK;for(const dx of[-8,0,8]){g.beginPath();g.moveTo(q.x+dx-4,y);g.lineTo(q.x+dx,y-17);g.lineTo(q.x+dx+4,y);g.fill()}}
+      if(q.t==='hak'){const hx=hakx(q),t=y-FH+T;g.strokeStyle=INK;g.lineWidth=2;cara(q.x,t,hx,y-70);g.fillStyle=YEL;g.fillRect(hx-8,y-74,16,11);g.strokeRect(hx-8,y-74,16,11);g.lineWidth=3.5;g.lineCap='round';g.beginPath();g.arc(hx,y-56,5.5,-Math.PI/2,Math.PI*.85);g.stroke()}
+    }
+  }
+  if(od===0){g.fillStyle=INK;g.fillRect(0,0,W,VH)}
+  muz();
+  for(const k of konf){g.fillStyle=k.c;g.fillRect(k.x,k.y,5,5)}
+}
+/* ── okolí hry ── */
+function hlaska(t){$('hl').textContent=t;hlT=t?1.8:0}
+function kolaudace(){S.hotovo=true;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ton(f,.14),i*110));
+  if(!klid)for(let i=0;i<70;i++)konf.push({x:S.x,y:-S.n*FH-30,a:rnd(-130,130),b:rnd(-330,-90),c:[YEL,INK,'#fff'][i%3]})}
+function ton(f,d,k){if(!zvuk||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);if(k)o.frequency.exponentialRampToValueAtTime(k,t+d);a.gain.setValueAtTime(.05,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+const jmeno=n=>n?n+'. patro':'Přízemí';
+function stav(){$('patro').textContent=jmeno(S.n);$('rek').textContent=rek?'Rekord: '+(rek+'. patro'):''}
+let bezi=false,pred=0,zb=0,konT=0;
+function panel(){
+  bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'. patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
+  $('txt').textContent=S.max>=22?'Stavba je zkolaudovaná. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
+  $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
+function start(){if(bezi)return;novy();$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
+function smycka(t){
+  if(!bezi)return;
+  zb+=Math.min(.1,(t-pred)/1000);pred=t;
+  while(zb>=1/120){krok(1/120);zb-=1/120;
+    for(const k of konf){k.b+=420/120;k.x+=k.a/120;k.y+=k.b/120}
+    if(hlT>0&&(hlT-=1/120)<=0)$('hl').textContent='';
+    const cil=S.n*FH+(S.st==='zeb'?FH*Math.min(1,S.t/.36):Math.min(0,S.h));if(S.st!=='pad')cam+=(cil-cam)*.05}
+  konf=konf.filter(k=>k.y<-cam+VH);
+  stav();kresli();
+  if(S.st==='pad'&&S.t>.85)return panel();
+  requestAnimationFrame(smycka)}
+$('go').onclick=start;
+$('zv').onclick=()=>{zvuk=!zvuk;if(zvuk){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();ton(520,.1)}$('zv').setAttribute('aria-pressed',zvuk);$('zv').textContent=zvuk?'Vypnout zvuk':'Zapnout zvuk'};
+c.addEventListener('pointerdown',e=>{e.preventDefault();if(bezi)skok();else if(performance.now()-konT>500)start()});
+addEventListener('keydown',e=>{if(![' ','ArrowUp','w','W'].includes(e.key)||e.repeat)return;if(bezi){e.preventDefault();skok()}});
+document.addEventListener('visibilitychange',()=>{pred=performance.now()});
+addEventListener('resize',()=>{velikost();kresli()});
+novy();S.st='stoj';S.x=70;velikost();stav();kresli();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js');
+</script>
+</body>
+</html>
