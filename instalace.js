@@ -6,15 +6,15 @@ function Instalace(o){
   const SDILET='<svg width="17" height="21" viewBox="0 0 17 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5.5 7.5H2v11.6h13V7.5h-3.5M8.5 13V1.6M4.9 5l3.6-3.6L12.1 5"/></svg>';
   let vyzva=null;
   const st=document.createElement('style');
-  st.textContent=`dialog.inst{margin:auto;border:2px solid #16262c;background:#f7faf9;color:#16262c;padding:22px 20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;font-size:1rem}
-dialog.inst::backdrop{background:rgba(22,38,44,.6)}
+  st.textContent=`dialog.inst{margin:auto;border:2px solid #17181a;background:#ffffff;color:#17181a;padding:22px 20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;font-size:1rem}
+dialog.inst::backdrop{background:rgba(23,24,26,.65)}
 dialog.inst h2{font-size:1.45rem;line-height:1.15;font-weight:750;font-stretch:106%;letter-spacing:-.02em;margin:0 0 16px}
 dialog.inst h3{font-size:1rem;font-weight:700;margin:22px 0 6px}
 dialog.inst p{display:block;margin:0;font-weight:400}
 dialog.inst ol{padding-left:1.3em;margin:0}dialog.inst li{margin-top:6px;padding-left:.2em}dialog.inst li::marker{font-weight:700}
 dialog.inst ol+p,dialog.inst p+p{margin-top:12px}dialog.inst svg{vertical-align:-4px;margin:0 1px}
-dialog.inst button{font:inherit;font-weight:600;color:#16262c;cursor:pointer;background:none;border:1.5px solid #16262c;min-height:44px;padding:8px 16px}
-dialog.inst button:hover,dialog.inst button.p{background:#16262c;color:#fff}
+dialog.inst button{font:inherit;font-weight:600;color:#17181a;cursor:pointer;background:none;border:1.5px solid #17181a;min-height:44px;padding:8px 16px}
+dialog.inst button:hover,dialog.inst button.p{background:#17181a;color:#fff}
 @media print{[data-instalace]{display:none!important}}`;
   document.head.append(st);
   const d=document.createElement('dialog');d.className='inst';document.body.append(d);

@@ -59,7 +59,7 @@ function detail(rs){
   <div class="chart" id="ch"></div>${info(m)}`;
   chart(m,pts);
 }
-const COL=['#c8281f','#0a7ea8'];
+const COL=['#ffcc00','#17181a'];
 const info=m=>`<div class="info">${m.info(P()).map(x=>`<p>${x}</p>`).join('')}</div>`;
 function chart(m,pts){
   const box=$('#ch'), W=Math.max(260,box.clientWidth), H=W<500?230:290, L=46,R=22,T=14,B=30;
@@ -72,16 +72,17 @@ function chart(m,pts){
   const t0=+day(pts[0].d),t1=+day(pts[pts.length-1].d);
   const x=d=>t1===t0?(L+W-R)/2:L+8+(+day(d)-t0)/(t1-t0)*(W-L-R-16), y=v=>T+(hi-v)/(hi-lo)*(H-T-B), cl=v=>Math.max(T,Math.min(H-B,y(v)));
   let g='';
-  if(b&&b.lo!=null)g+=`<rect x="${L}" width="${W-L-R}" y="${cl(b.hi)}" height="${Math.max(0,cl(b.lo)-cl(b.hi))}" fill="#dfe7e6"/>`;
-  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#c3d0cf"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${num(v,Math.max(0,-Math.floor(Math.log10(st))))}</text>`;
-  for(const q of lim)if(q.v>lo&&q.v<hi)g+=`<line x1="${L}" x2="${W-R}" y1="${y(q.v)}" y2="${y(q.v)}" stroke="#16262c" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L+4}" y="${y(q.v)+(y(q.v)<T+18?15:-6)}" style="fill:#16262c;paint-order:stroke;stroke:#f7faf9;stroke-width:4px">${q.t}</text>`;
+  if(b&&b.lo!=null)g+=`<rect x="${L}" width="${W-L-R}" y="${cl(b.hi)}" height="${Math.max(0,cl(b.lo)-cl(b.hi))}" fill="#f4f4f1"/>`;
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#d9d9d4"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${num(v,Math.max(0,-Math.floor(Math.log10(st))))}</text>`;
+  for(const q of lim)if(q.v>lo&&q.v<hi)g+=`<line x1="${L}" x2="${W-R}" y1="${y(q.v)}" y2="${y(q.v)}" stroke="#17181a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${L+4}" y="${y(q.v)+(y(q.v)<T+12?15:-6)}" style="fill:#17181a;paint-order:stroke;stroke:#ffffff;stroke-width:4px">${q.t}</text>`;
   const n=Math.min(pts.length,W<500?4:7),seen=new Set();
   for(let i=0;i<n;i++){const p=pts[n===1?0:Math.round(i*(pts.length-1)/(n-1))],X=x(p.d);if([...seen].some(s=>Math.abs(s-X)<44))continue;seen.add(X);g+=`<text x="${X}" y="${H-8}" text-anchor="middle">${dShort(p.d)}</text>`}
   const ns=pts[0].a.length;
   for(let k=0;k<ns;k++){const q=pts.filter(p=>p.a[k]!=null);
-    g+=`<polyline fill="none" stroke="${COL[k]}" stroke-width="2.5" stroke-linejoin="round" points="${q.map(p=>x(p.d).toFixed(1)+','+y(p.a[k]).toFixed(1)).join(' ')}"/>`;
-    if(q.length<40)g+=q.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.a[k])}" r="4.5" fill="${COL[k]}" stroke="#f7faf9" stroke-width="2"/>`).join('')}
-  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Vývoj: ${name(m)}, od ${dLong(pts[0].d)} do ${dLong(pts[pts.length-1].d)}. Hodnoty jsou v historii pod grafem.">${g}<line id="cx" y1="${T}" y2="${H-B}" stroke="#16262c" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+    const pl=(b,s)=>`<polyline fill="none" stroke="${b}" stroke-width="${s}" stroke-linejoin="round" points="${q.map(p=>x(p.d).toFixed(1)+','+y(p.a[k]).toFixed(1)).join(' ')}"/>`;
+    g+=k?pl(COL[k],2.5):pl('#17181a',6)+pl(COL[k],3);
+    if(q.length<40)g+=q.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.a[k])}" r="5" fill="${COL[k]}" stroke="${k?'#ffffff':'#17181a'}" stroke-width="2"/>`).join('')}
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Vývoj: ${name(m)}, od ${dLong(pts[0].d)} do ${dLong(pts[pts.length-1].d)}. Hodnoty jsou v historii pod grafem.">${g}<line id="cx" y1="${T}" y2="${H-B}" stroke="#17181a" visibility="hidden"/></svg><div class="tip" hidden></div>`;
   const tip=$('.tip',box),cx=$('#cx',box);
   box.onpointermove=box.onpointerdown=ev=>{const px=ev.clientX-box.getBoundingClientRect().left;
     const p=pts.reduce((a,c)=>Math.abs(x(c.d)-px)<Math.abs(x(a.d)-px)?c:a),X=x(p.d);
