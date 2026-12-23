@@ -81,7 +81,7 @@ function krok(dt){
   S.cas+=dt;const d=smer(S.n);
   if(S.st==='zeb'){S.t+=dt;const k=S.t/.36;S.faze+=dt*14;
     if(k>=1){S.n++;S.st='beh';S.h=0;S.v=0;S.x=d>0?R:L;
-      if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);if(S.n===22)kolaudace()}}}
+      if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);window.pocitej&&pocitej('hra: '+S.n+'. patro');if(S.n===22)kolaudace()}}}
     return}
   if(S.st==='pad'){S.t+=dt;S.v-=G*dt;if(S.t<.55)S.h+=S.v*dt;return}
   if(S.st!=='beh')return;
@@ -199,7 +199,7 @@ function panel(){
   bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'. patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
   $('txt').textContent=S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
   $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
-function start(){if(bezi)return;novy();$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
+function start(){if(bezi)return;novy();window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
 function smycka(t){
   if(!bezi)return;
   zb+=Math.min(.1,(t-pred)/1000);pred=t;
@@ -220,5 +220,6 @@ addEventListener('resize',()=>{velikost();kresli()});
 novy();S.st='stoj';S.x=70;velikost();stav();kresli();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js');
 </script>
+<script src="statistika.js?v=4bc0ed32"></script>
 </body>
 </html>

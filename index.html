@@ -67,6 +67,7 @@ section p{max-width:58ch;margin-top:14px}
 .me a:focus-visible{outline-color:var(--yel)}
 .who img{display:block;width:min(240px,66vw);height:auto;border-radius:50%;margin-top:22px}
 .me .say{color:var(--yel);font-size:clamp(1.4rem,5.6vw,2rem);line-height:1.22;font-weight:650;letter-spacing:-.015em;max-width:24ch;margin:26px 0 20px}
+.poc{margin-top:30px;font-size:.94rem;color:#b9bbbf}
 .contact{list-style:none;padding:0;margin-top:24px}
 .contact a{display:inline-block;padding:8px 0;font-size:1.2rem;font-weight:650}
 .me .contact a:hover{color:var(--yel)}
@@ -171,9 +172,11 @@ section .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:48px}
 <ul class="contact">
 <li><a href="https://www.linkedin.com/in/martinslanec">LinkedIn</a></li>
 <li><a href="mailto:mslanec@gmail.com">mslanec@gmail.com</a></li>
-</ul></div>
+</ul>
+<p class="poc">Web anonymně počítá návštěvy, bez cookies.</p></div>
 </div></section>
 </main>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
+<script src="statistika.js?v=4bc0ed32"></script>
 </body>
 </html>

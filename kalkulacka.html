@@ -191,7 +191,7 @@ h1{max-width:none;margin:40px 0 28px}
 <div class="out"><div class="f"><p class="fl" id="s-mode-l">Zobrazit</p><div class="chips" id="s-mode" role="group" aria-labelledby="s-mode-l"><button type="button" class="chip on" data-mode="total">Hodnota</button><button type="button" class="chip" data-mode="profit">Zisk</button><button type="button" class="chip" data-mode="mult">Násobek vkladů</button></div></div><div class="twrap sens"><table id="s-table"></table></div><p class="note">Čím sytější políčko, tím vyšší výsledek.</p><p class="acts"><button type="button" class="btn" onclick="window.print()">Vytisknout nebo uložit PDF</button></p></div></div>
 </section>
 </main>
-<footer><div class="wrap">Výpočty jsou orientační a nenahrazují finanční poradenství.<p style="margin-top:12px"><button type="button" class="btn" style="color:var(--ink)" data-instalace>Přidat do telefonu</button></p></div></footer>
+<footer><div class="wrap">Výpočty jsou orientační a nenahrazují finanční poradenství. Web anonymně počítá návštěvy, bez cookies.<p style="margin-top:12px"><button type="button" class="btn" style="color:var(--ink)" data-instalace>Přidat do telefonu</button></p></div></footer>
 <button type="button" class="bar" id="bar" hidden><span id="bar-l"></span><b id="bar-v"></b></button>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="cur-modal"><h2>Kurzy měn</h2>
@@ -803,5 +803,6 @@ showView(startTab);if(CUR.active!=='CZK')nactiKurzy();
 </script>
 <script src="instalace.js?v=0f1dcc00"></script>
 <script>Instalace({nazev:'kalkulačku',soubor:'kalkulacka.html'})</script>
+<script src="statistika.js?v=4bc0ed32"></script>
 </body>
 </html>

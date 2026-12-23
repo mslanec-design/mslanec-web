@@ -14,6 +14,7 @@ Osobní web Martina Slance. Běží na GitHub Pages z větve `main`.
 | `instalace.js`, `sw.js` | Přidání do telefonu a práce bez internetu |
 | `reporty.html`, `roi-kalkulator.html`, `kondice.html` | Články z části Z praxe |
 | `hra.html` | Minihra Přes stavbu |
+| `statistika.js` | Anonymní počítání návštěv (GoatCounter), bez cookies a bez zapsaných hodnot |
 | `404.html` | Stránka pro špatnou adresu |
 | `nahled-*.png` | Obrázky při sdílení odkazu |
 | `sitemap.xml`, `robots.txt` | Pro vyhledávače |
