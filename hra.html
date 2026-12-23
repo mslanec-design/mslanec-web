@@ -80,7 +80,7 @@ const smer=n=>n%2?-1:1,rych=n=>n<60?118+Math.min(n,22)*2.5+Math.max(0,n-22)*.7:1
 function novy(){F=[];S={n:0,x:L,h:0,v:0,st:'beh',t:0,faze:0,max:0,buf:0,coy:0,cas:0,hotovo:false};cam=0;konf=[];hlaska('')}
 /* ── hra ── */
 function skok(){if(S.st==='beh')S.buf=.13}
-function konec(){S.st='pad';S.t=0;ton(150,.25,60);
+function konec(){ztlum(.25);S.st='pad';S.t=0;ton(150,.25,60);
   if(S.max>rek){rek=S.max;S.novy=true;try{localStorage.setItem('hra-rekord',rek)}catch(e){}}}
 function krok(dt){
   S.cas+=dt;if(S.n===78)vetrelci(dt);
@@ -88,15 +88,15 @@ function krok(dt){
   const d=smer(S.n);
   if(S.st==='zeb'){S.t+=dt;const k=S.t/.36;S.faze+=dt*14;
     if(k>=1){S.n++;S.st='beh';S.h=0;S.v=0;S.x=d>0?R:L;
-      if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);window.pocitej&&pocitej('hra: '+S.n+'. patro');if(S.n===22||S.n===TOP)kolaudace();if(S.n===24)[659,659,659,784,523].forEach((f,i)=>setTimeout(()=>ton(f,.12),120+i*130))}
+      if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(NIC.has(S.n)||S.n===TOP)hudba(S.n);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);window.pocitej&&pocitej('hra: '+S.n+'. patro');if(S.n===22||S.n===TOP)kolaudace()}
         if(S.n===TOP&&S.max>rek){rek=TOP;S.novy=true;try{localStorage.setItem('hra-rekord',rek)}catch(e){}}}}
     return}
   if(S.st==='pad'){S.t+=dt;S.v-=G(S.n)*dt;if(S.t<.55)S.h+=S.v*dt;return}
   if(S.st!=='beh')return;
   if(S.h>-5)S.x+=d*rych(S.n)*dt;                           // kdo se propadne, padá rovně dolů
   S.faze+=dt*rych(S.n)/9.4;S.buf-=dt;
-  if(S.n===22&&!S.princ&&S.x>150&&S.x<215){S.princ=true;hlaska('Princezna má klíče');ton(784,.1);setTimeout(()=>ton(1046,.2),110)}
-  if(S.n===44&&!S.kara&&S.x<270){S.kara=S.cas;hlaska('Karateka se klaní');ton(196,.5,98)}
+  if(S.n===22&&!S.princ&&S.x>150&&S.x<215){S.princ=true;hlaska('Princezna má klíče');ton(587,.1);setTimeout(()=>ton(740,.2),110)}
+  if(S.n===44&&!S.kara&&S.x<270){S.kara=S.cas;hlaska('Karateka se klaní')}
   if(S.n===TOP&&S.x>=202){S.cil=true;S.st='stoj';S.t=0;S.h=0;return}
   const o=patro(S.n),dira=o.find(q=>q.t==='dira'&&Math.abs(S.x-q.x)<q.w/2-3);
   const zem=S.h<=0&&S.h>-5&&!dira;
@@ -307,8 +307,56 @@ function kresli(){
 }
 /* ── okolí hry ── */
 function hlaska(t){$('hl').textContent=t;hlT=t?1.8:0}
-function kolaudace(){S.hotovo=true;[523,659,784,1046].forEach((f,i)=>setTimeout(()=>ton(f,.14),i*110));
+function kolaudace(){S.hotovo=true;
   if(!klid)for(let i=0;i<70;i++)konf.push({x:S.x,y:-S.n*FH-30,a:rnd(-130,130),b:rnd(-330,-90),c:[YEL,INK,'#fff'][i%3]})}
+/* ── hudba ──
+   22, 44 a 78: vlastní melodie. 24: Rolničky (J. Pierpont, 1857). Střecha: Tak pravil Zarathustra (R. Strauss, 1896).
+   Zápis: [délka doby, nástroj, tóny [výška MIDI, počet dob], ...]; 0 je pomlka */
+const NOTY={
+22:[.17,['hra',[74,3],[75,1],[78,2],[75,2],[74,2],[72,1],[70,1],[69,4],[70,1],[72,1],[74,2],[78,1],[79,1],[78,1],[75,1],[74,7]],
+  ['bas',[50,3],[50,1],[57,2],[50,2],[50,3],[50,1],[45,4],[43,3],[43,1],[45,2],[45,2],[50,7]],
+  ['buben',[45,3],[57,1],[45,2],[57,1],[57,1],[45,3],[57,1],[45,2],[57,1],[57,1],[45,3],[57,1],[45,2],[57,2],[45,4]]],
+24:[.2,['zvon',[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]],
+  ['bas',[48,2],[55,2],[48,2],[55,2],[48,2],[55,2],[48,2],[55,2],[53,2],[57,2],[48,2],[55,2],[43,2],[55,2],[48,4]],
+  ['cink',...Array.from({length:32},()=>[1,1])]],
+44:[.16,['koto',[76,2],[77,1],[76,1],[72,2],[71,4],[69,1],[71,1],[72,1],[76,3],[77,1],[76,1],[71,1],[69,6]],
+  ['koto',[57,4],[52,2],[53,4],[57,3],[53,3],[52,3],[45,6]],
+  ['buben',[33,6],[40,1],[40,1],[33,5],[40,1],[40,2],[33,1],[40,1],[33,1],[33,6]],['gong',[45,20]]],
+78:[.105,['hra',[64,1],[67,1],[70,1],[76,3],[75,1],[70,1],[67,2],[0,2],[63,1],[66,1],[69,1],[75,3],[73,1],[69,1],[66,2],[0,2],[64,1],[70,1],[76,1],[82,1],[81,1],[76,1],[79,6]],
+  ['bas',[40,1],[40,1],[43,1],[40,1],[46,1],[45,1],[43,1],[38,1],[40,1],[40,1],[43,1],[40,1],[39,1],[39,1],[42,1],[39,1],[45,1],[44,1],[42,1],[37,1],[39,1],[39,1],[42,1],[39,1],[40,1],[43,1],[46,1],[49,1],[52,1],[49,1],[40,6]]],
+100:[.2,['zest',[60,3.5],[67,3.5],[72,4],[76,.8],[75,3.7],[0,5.5],[75,.8],[76,1.7],[77,1.5],[79,1.5],[84,9]],['zest',[48,3.5],[55,3.5],[60,4],[67,.8],[67,3.7],[0,5.5],[67,.8],[67,1.7],[69,1.5],[71,1.5],[76,9]],
+  ['zest',[0,11],[72,.8],[72,3.7],[0,5.5],[72,.8],[72,1.7],[72,1.5],[74,1.5],[79,9]],['bas',[36,11],[36,4.5],[0,5.5],[36,5.7],[36,9]],
+  ['buben',[0,15.5],[43,.7],[36,.7],[43,.7],[36,.7],[43,.7],[36,.7],[43,.7],[36,.6],[0,5.7],[36,.5],[36,.5],[36,3]]]};
+let hud=null,sum=null;
+const vyska=m=>440*2**((m-69)/12);
+function ztlum(d){if(!hud)return;const t=ac.currentTime;hud.gain.cancelScheduledValues(t);hud.gain.setValueAtTime(hud.gain.value,t);hud.gain.linearRampToValueAtTime(0,t+d);const h=hud;hud=null;setTimeout(()=>h.disconnect(),d*1000+80)}
+function zapni(){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}
+function sumeni(){if(sum)return sum;sum=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=sum.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return sum}
+function hlas(tv,f,t,d,sila,nabeh,dozvuk,f2){const o=ac.createOscillator(),a=ac.createGain();o.type=tv;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(sila,t+nabeh);if(dozvuk)a.gain.exponentialRampToValueAtTime(.0008,t+d);else{a.gain.setValueAtTime(sila,t+Math.max(nabeh,d-.03));a.gain.linearRampToValueAtTime(.0001,t+d)}
+  o.connect(a).connect(hud);o.start(t);o.stop(t+d+.02)}
+function sykot(t,d,sila,f,q,kr){const n=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain();n.buffer=sumeni();n.loop=true;b.type='bandpass';b.frequency.value=f;b.Q.value=q;
+  a.gain.setValueAtTime(.0001,t);if(kr)kr(a.gain,t);else{a.gain.linearRampToValueAtTime(sila,t+.003);a.gain.exponentialRampToValueAtTime(.0005,t+d)}n.connect(b).connect(a).connect(hud);n.start(t,Math.random());n.stop(t+d+.02)}
+const NASTROJ={
+  hra:(f,t,d)=>{hlas('square',f,t,d*.92,.05,.008);hlas('square',f*1.004,t,d*.92,.02,.008)},
+  bas:(f,t,d)=>hlas('triangle',f,t,d*.95,.16,.008),
+  zvon:(f,t,d)=>{const k=Math.max(.45,d*1.6);hlas('sine',f*2,t,k,.1,.004,1);hlas('sine',f*5.4,t,k*.4,.025,.002,1);hlas('triangle',f,t,k,.07,.004,1)},
+  cink:(f,t)=>sykot(t,.07,.05,7800,3),
+  koto:(f,t,d)=>{const k=Math.max(.5,d*1.8);hlas('triangle',f,t,k,.15,.003,1);hlas('sawtooth',f*2.003,t,k*.35,.03,.002,1)},
+  gong:(f,t)=>{for(const[k,s]of[[1,.12],[1.48,.06],[2.09,.05],[2.76,.03]])hlas('sine',f*k*1.5,t,3.2,s,.02,1)},
+  buben:(f,t)=>{hlas('sine',vyska(50),t,.22,.26,.003,1,Math.min(f,75));sykot(t,.05,.05,900,1)},
+  zest:(f,t,d)=>{hlas('sawtooth',f,t,d*.98,.045,.05);hlas('sawtooth',f*1.005,t,d*.98,.03,.07);hlas('triangle',f,t,d*.98,.05,.04)}};
+function hudba(n){
+  if(!zvuk||!ac)return;ztlum(.08);hud=ac.createGain();const k=ac.createDynamicsCompressor();k.threshold.value=-14;k.ratio.value=6;hud.connect(k).connect(ac.destination);
+  const t0=ac.currentTime+.06,[doba,...hlasy]=NOTY[n];
+  for(const[nas,...tony]of hlasy){let t=t0;for(const[m,d]of tony){if(m)NASTROJ[nas](vyska(m),t,d*doba);t+=d*doba}}
+  if(n===TOP)potlesk(t0+5.2,6.5)}
+/* potlesk, jásot a pár hvizdů */
+function potlesk(t,d){
+  for(let i=0;i<420;i++){const u=Math.random();const c=u*d,s=Math.min(1,c/.8)*Math.min(1,(d-c)/2.6);sykot(t+c,.03+Math.random()*.03,.1+.9*s*Math.random(),900+Math.random()*1500,1.6)}
+  const vlna=v=>(g,t)=>{g.linearRampToValueAtTime(v,t+.9);g.linearRampToValueAtTime(v*.55,t+d*.55);g.linearRampToValueAtTime(.0001,t+d)};
+  for(const[f,v]of[[650,.5],[1080,.4],[2400,.14]])sykot(t,d,0,f,3.5,vlna(v));
+  for(const[c,f]of[[.7,1700],[1.9,2100],[3.1,1850]]){hlas('sine',f,t+c,.22,.06,.03,0,f*1.45);hlas('sine',f*1.45,t+c+.22,.3,.06,.01,1,f*.95)}}
 function ton(f,d,k){if(!zvuk||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);if(k)o.frequency.exponentialRampToValueAtTime(k,t+d);a.gain.setValueAtTime(.05,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
 const jmeno=n=>n?n+'. patro':'Přízemí';
 function stav(){$('patro').textContent=jmeno(S.n);$('rek').textContent=rek?'Rekord: '+(rek+'. patro'):''}
@@ -317,7 +365,7 @@ function panel(){
   bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'.\u00a0patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
   $('txt').textContent=S.max>=TOP?'Stavba je hotová, výš už to nejde. Klobouk dolů. Helmu si tu radši nechte.':S.max>=60?'Odtud už je dům dole sotva vidět. Na střeše čeká vlajka.':S.max>=44?'Karateka se uklonil. Vesmír je hned nad ním.':S.max>=30?'Padla noc a stavba běží dál. Co je asi ještě výš?':S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
   $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
-function start(){if(bezi)return;const k=Math.min(0,cam);novy();cam=k;window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
+function start(){if(bezi)return;const k=Math.min(0,cam);ztlum(.1);if(zvuk)zapni();novy();cam=k;window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
 function smycka(t){
   if(!bezi)return;
   zb+=Math.min(.1,(t-pred)/1000);pred=t;
@@ -330,10 +378,11 @@ function smycka(t){
   if(S.st==='pad'&&S.t>.85||S.cil&&S.t>4.4){panel();if(S.cil&&!klid)requestAnimationFrame(mavej);return}
   requestAnimationFrame(smycka)}
 $('go').onclick=start;
-$('zv').onclick=()=>{zvuk=!zvuk;if(zvuk){ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();ton(520,.1)}$('zv').setAttribute('aria-pressed',zvuk);$('zv').textContent=zvuk?'Vypnout zvuk':'Zapnout zvuk'};
+$('zv').onclick=()=>{zvuk=!zvuk;try{localStorage.setItem('hra-zvuk',zvuk?1:0)}catch(e){}if(zvuk){zapni();ton(520,.1)}else ztlum(.1);$('zv').setAttribute('aria-pressed',zvuk);$('zv').textContent=zvuk?'Vypnout zvuk':'Zapnout zvuk'};
 c.addEventListener('pointerdown',e=>{e.preventDefault();if(bezi)skok();else if(performance.now()-konT>500)start()});
 addEventListener('keydown',e=>{if(![' ','ArrowUp','w','W'].includes(e.key)||e.repeat)return;if(bezi){e.preventDefault();skok()}});
-document.addEventListener('visibilitychange',()=>{pred=performance.now()});
+document.addEventListener('visibilitychange',()=>{pred=performance.now();if(ac)document.hidden?ac.suspend():zvuk&&ac.resume()});
+try{if(localStorage.getItem('hra-zvuk')==='1'){zvuk=true;$('zv').setAttribute('aria-pressed',true);$('zv').textContent='Vypnout zvuk'}}catch(e){}
 addEventListener('resize',()=>{velikost();kresli()});
 novy();S.st='stoj';S.x=70;velikost();cam=-VH*.25;stav();kresli();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js');
