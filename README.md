@@ -12,6 +12,7 @@ Osobní web Martina Slance. Běží na GitHub Pages z větve `main`.
 | `tracker.js`, `tracker.css` | Společný základ obou aplikací |
 | `ikona-*` | Ikony nástrojů pro plochu telefonu |
 | `instalace.js`, `sw.js` | Přidání do telefonu a práce bez internetu |
+| `reporty.html`, `roi-kalkulator.html` | Články z části Z praxe |
 | `404.html` | Stránka pro špatnou adresu |
 | `nahled-*.png` | Obrázky při sdílení odkazu |
 | `sitemap.xml`, `robots.txt` | Pro vyhledávače |
