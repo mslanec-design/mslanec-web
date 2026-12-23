@@ -767,7 +767,7 @@ function syncDOM(){
   $('rate-txt').textContent=`Počítá se s kurzem 1 ${CUR.active} = ${cz(CUR.rates[CUR.active])} Kč${CUR.zdroj==='ecb'?`, podle Evropské centrální banky z ${new Date(CUR.den+'T12:00').toLocaleDateString('cs-CZ')}`:''}.`;
 }
 
-function rerender(){syncDOM();const v=document.querySelector('.ntab.active').dataset.view;UPD()[v]();}
+function rerender(){syncDOM();const v=document.querySelector('.ntab.active').dataset.view;UPD()[v]();fillBar();}
 let lastW=innerWidth;
 window.addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;Object.keys(CH).forEach(paint);}});
 document.fonts&&document.fonts.ready.then(()=>Object.keys(CH).forEach(paint));
