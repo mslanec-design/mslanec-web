@@ -26,9 +26,10 @@ canvas{display:block;height:100%;width:100%;max-width:470px;touch-action:none;us
 .stav{position:absolute;top:12px;left:50%;width:min(100%,470px);transform:translateX(-50%);padding:0 22px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-variant-numeric:tabular-nums}
 .stav b,.stav span:not(:empty){background:var(--ink);color:#fff;padding:5px 11px}.stav b{background:var(--yel);color:var(--ink);border:1.5px solid var(--ink);font-size:1.1rem}
 .hlaska{position:absolute;top:21%;left:50%;transform:translateX(-50%) rotate(-2deg);width:max-content;white-space:nowrap;background:var(--ink);color:var(--yel);padding:8px 18px 10px;font-size:1.7rem;font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;pointer-events:none}.hlaska:empty{display:none}
-.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,470px);background:var(--ink);color:#fff;padding:26px 22px 30px}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,470px);background:var(--ink);color:#fff;padding:26px 22px 22px}
 .panel[hidden]{display:none}
 .panel h1{font-size:1.9rem;line-height:1.08}.panel p{margin:10px 0 18px;max-width:40ch}
+.panel .pocta{margin:18px 0 0;max-width:none;font-size:.875rem;line-height:1.4;color:#b9bbc0}
 .akce{display:flex;flex-wrap:wrap;gap:10px}.panel .btn{border-color:#fff;color:#fff;background:none}.panel .btn.p{background:var(--yel);border-color:var(--yel);color:var(--ink)}
 .panel :focus-visible{outline-color:#fff}
 @media(max-height:480px){header{display:none}}
@@ -44,6 +45,7 @@ canvas{display:block;height:100%;width:100%;max-width:470px;touch-action:none;us
 <h1 id="nad">Přes stavbu</h1>
 <p id="txt">Vyběhněte co nejvýš. Klepnutím skáčete přes díry, armaturu i nářadí. Pod hákem neskákejte.</p>
 <div class="akce"><button type="button" class="btn p" id="go">Hrát</button><button type="button" class="btn" id="zv" aria-pressed="false">Zapnout zvuk</button></div>
+<p class="pocta">Na počest Jordana Mechnera, který vymyslel Karateku a Prince of Persia.</p>
 </div>
 </main>
 <script>
@@ -282,7 +284,7 @@ function panel(){
   bezi=false;$('nad').textContent=S.novy?'Nový rekord: '+S.max+'.\u00a0patro':S.max?'Doběhli jste do '+S.max+'. patra':'Hned v přízemí';
   $('txt').textContent=S.max>=TOP?'Stavba je hotová, výš už to nejde. Klobouk dolů, tedy helmu.':S.max>=60?'Odtud už je dům dole sotva vidět. Na střeše čeká vlajka.':S.max>=44?'Karateka se uklonil. Vesmír je hned nad ním.':S.max>=30?'Padla noc a stavba běží dál. Co je asi ještě výš?':S.max>=22?'Dům je zkolaudovaný a princezna má klíče. Zkusíte to ještě výš?':S.max>=10?'Hrubá stavba stojí. Teď ji dotáhnout.':'Každá stavba má zpoždění. Zkuste to znovu.';
   $('go').textContent='Hrát znovu';$('panel').hidden=false;konT=performance.now();$('go').focus({preventScroll:true})}
-function start(){if(bezi)return;novy();window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
+function start(){if(bezi)return;const k=Math.min(0,cam);novy();cam=k;window.pocitej&&pocitej('hra: spuštění');$('panel').hidden=true;bezi=true;pred=performance.now();zb=0;c.focus({preventScroll:true});stav();requestAnimationFrame(smycka)}
 function smycka(t){
   if(!bezi)return;
   zb+=Math.min(.1,(t-pred)/1000);pred=t;
@@ -300,7 +302,7 @@ c.addEventListener('pointerdown',e=>{e.preventDefault();if(bezi)skok();else if(p
 addEventListener('keydown',e=>{if(![' ','ArrowUp','w','W'].includes(e.key)||e.repeat)return;if(bezi){e.preventDefault();skok()}});
 document.addEventListener('visibilitychange',()=>{pred=performance.now()});
 addEventListener('resize',()=>{velikost();kresli()});
-novy();S.st='stoj';S.x=70;velikost();stav();kresli();
+novy();S.st='stoj';S.x=70;velikost();cam=-VH*.25;stav();kresli();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js');
 </script>
 <script src="statistika.js?v=de664fef"></script>
