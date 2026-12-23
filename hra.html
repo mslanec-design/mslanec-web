@@ -98,7 +98,7 @@ function krok(dt){
   S.cas+=dt;if(S.n===78)vetrelci(dt);
   if(S.cil){S.t+=dt;S.h=S.t>1.4&&!klid?Math.abs(Math.sin((S.t-1.4)*4.2))*7:0;return}
   kutalej(dt);const d=smer(S.n);
-  if(S.st==='zeb'){S.t+=dt;const k=S.t/.36;S.faze+=dt*14;
+  if(S.st==='zeb'){S.t+=dt;const k=S.t/.36;S.faze+=dt*24;
     if(k>=1){S.n++;S.st='beh';S.h=0;S.v=0;S.x=d>0?R:L;vstup(S.n);
       if(S.n>S.max){S.max=S.n;ton(420+S.n*14,.07);if(NIC.has(S.n)||S.n===TOP)hudba(S.n);if(HLASKY[S.n]){hlaska(HLASKY[S.n]);window.pocitej&&pocitej('hra: '+S.n+'. patro');if(S.n===22||S.n===TOP)kolaudace()}
         if(S.n===TOP&&S.max>rek){rek=TOP;S.novy=true;try{localStorage.setItem('hra-rekord',rek)}catch(e){}}}}
@@ -137,21 +137,44 @@ let K=1,VH=600;
 function velikost(){const b=c.getBoundingClientRect(),p=Math.min(3,devicePixelRatio||1);c.width=b.width*p;c.height=b.height*p;K=c.width/W;VH=c.height/K}
 const cara=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.stroke()};
 const ohyb=(x,y,a,b,l1,l2)=>{const kx=x+Math.sin(a)*l1,ky=y+Math.cos(a)*l1;return[x,y,kx,ky,kx+Math.sin(b)*l2,ky+Math.cos(b)*l2]};
+/* na žebříku: zády k nám, ruce a nohy se střídají po příčkách */
+function leze(){
+  const tady=S.t>.18?S.n+1:S.n,ob=tady===22?1:tady===44?2:0,ska=tady>=60,s=Math.sin(S.faze),v=Math.sin(S.faze*2)*1.5;
+  const okr=ob===1?INK:ob===2?NOC:PA,rukav=ob===1?'#fff':ob===2?CERV:CA,nohav=ob?'#fff':CA;
+  const paze=i=>[i*5,-36,i*(ska?12:10.5),-39-i*s*3,i*7,-47-i*s*7],noha=i=>[i*3,-20,i*(ska?10:9),-13+i*s*3,i*5.5,-4+i*s*5];
+  const kus=(p,w,b)=>{g.strokeStyle=b;g.lineWidth=w;cara(...p)};
+  const wp=ska?6.2:ob?5.4:4,wn=ska?7.4:ob?7.5:5;
+  for(const i of[-1,1]){const n=noha(i),p=paze(i);kus(n,wn+3,okr);kus(p,wp+3,okr);
+    kus(n,ob?4.5:wn,CA);if(ob){const k=[n[0],n[1],n[2],n[3],n[2]+(n[4]-n[2])*.6,n[3]+(n[5]-n[3])*.6];kus(k,wn+3,okr);kus(k,wn,nohav)}
+    kus(p,ob?3.6:wp,CA);if(ob)kus([p[0],p[1],p[2],p[3],p[2]+(p[4]-p[2])*.45,p[3]+(p[5]-p[3])*.45],wp,rukav)}
+  const trup=(w,b)=>{g.fillStyle=b;g.beginPath();g.roundRect(-w,-39,w*2,21,4);g.fill()};
+  const sir=ska?7.5:6;trup(sir+1.5,okr);trup(sir,rukav);
+  if(ob===2){g.fillStyle=CERV;g.beginPath();g.moveTo(-6,-22);g.lineTo(6,-22);g.lineTo(8,-13);g.lineTo(-8,-13);g.closePath();g.fill();kus([-6,-23,6,-23],3.4,NOC);kus([0,-23,-3,-15],2.2,NOC);kus([0,-23,3,-16],2.2,NOC)}
+  if(ob===1){kus([-6,-22,6,-22],3.6,CERV);kus([0,-22,3+v*.5,-12],2.6,CERV);
+    g.save();g.translate(4,-36);g.rotate(2.2);g.lineWidth=1.4;g.strokeStyle=INK;g.fillStyle='#fff';g.beginPath();g.moveTo(1,-2);g.quadraticCurveTo(14,-3,20,-11);g.quadraticCurveTo(19,3,1,2);g.closePath();g.fill();g.stroke();kus([1,-4,1,4],5,INK);kus([1,-4,1,4],2.6,YEL);g.restore()}
+  if(ska){g.fillStyle='#8b8e95';g.strokeStyle=PA;g.lineWidth=1.5;g.beginPath();g.roundRect(-6.5,-38,13,16,3);g.fill();g.stroke();cara(0,-36,0,-24);kus([-6.5,-20,6.5,-20],2.4,YEL)}
+  const y=-44,r=ska?8.6:5.2;kruh(0,y,r+1.4,okr);kruh(0,y,r,CA);g.lineJoin='round';
+  if(ob===1){g.strokeStyle=INK;g.lineWidth=1.5;obrys(YEL,[[-6.5,y-3],[-7.5,y-13],[-3,y-8],[0,y-15],[3,y-8],[7.5,y-13],[6.5,y-3]])}
+  else if(ob===2){g.fillStyle=NOC;g.strokeStyle='#fff';g.lineWidth=1.3;g.beginPath();g.arc(0,y-8.5,3,0,7);g.fill();g.stroke();g.beginPath();g.arc(0,y,5.6,0,7);g.fill();g.stroke();kus([-6,y-1,6,y-1],2.8,CERV);kus([0,y-1,-4,y+8+v],2.4,CERV);kus([0,y-1,4,y+9-v],2.4,CERV)}
+  else if(tady===78){kus([3,y-8,6,y-15],1.8,'#fff');kruh(6,y-16,2.4,CERV)}
+  else{const k=ska?8.2:6,u=y-(ska?4:1.5);g.fillStyle=YEL;g.strokeStyle=ska?PA:CA;g.lineWidth=1.6;g.beginPath();g.arc(0,u,k,Math.PI,0);g.lineTo(k+1.5,u);g.lineTo(-k-1.5,u);g.closePath();g.fill();g.stroke();cara(0,u-k,0,u-2);
+    if(VANOCE&&tady===24){g.strokeStyle=INK;g.lineWidth=1.4;g.fillStyle=CERV;g.beginPath();g.moveTo(-6,y-5);g.quadraticCurveTo(-4,y-20,9,y-13+v);g.quadraticCurveTo(5,y-12,6,y-5);g.closePath();g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.roundRect(-7.5,y-8,15,4,2);g.fill();g.stroke();g.beginPath();g.arc(9.5,y-12.5+v,2.8,0,7);g.fill();g.stroke()}}
+}
 function muz(){
   const y=-(S.n*FH+(S.st==='zeb'?S.z+(FH-S.z)*Math.min(1,S.t/.36):S.h)),sm=smer(S.n);
   barvy(S.st==='zeb'&&S.t>.18?S.n+1:S.n);
   g.save();if(S.ochr>0&&Math.floor(S.ochr*12)%2)g.globalAlpha=.35;g.translate(S.x,y);g.scale(sm,1);
   if(S.st==='pad')g.rotate(-Math.min(1.5,S.t*4));
   g.lineCap=g.lineJoin='round';g.strokeStyle=CA;
+  if(S.st==='zeb'){leze();g.restore();return}
   const f=S.faze;let n1,n2,r1,r2,na=.2,by=-21;
-  if(S.st==='zeb'){const s=Math.sin(f);na=0;n1=[.5+s*.5,-.3-s*.2];n2=[.5-s*.5,-.3+s*.2];r1=[2.6+s*.35,2.9];r2=[2.6-s*.35,2.9]}
-  else if(S.let||S.st==='pad'){n1=[1.25,.75];n2=[-1.05,-1.35];r1=[1.5,2];r2=[-1.3,-.7];na=.28;by=-23}
+  if(S.let||S.st==='pad'){n1=[1.25,.75];n2=[-1.05,-1.35];r1=[1.5,2];r2=[-1.3,-.7];na=.28;by=-23}
   else if(S.st==='stoj'){n1=[.12,.05];n2=[-.12,-.15];r1=[.2,.4];r2=[-.2,0];na=.03;if(S.cil&&S.t>.45){r1=[1,2.97];r2=[.5,2.4]}}
   else{const s=Math.sin(f),s2=-s,k=a=>Math.max(0,Math.cos(a))*1.35+.12;
     n1=[s*.85+.12,s*.85+.12-k(f)];n2=[s2*.85+.12,s2*.85+.12-k(f+Math.PI)];
     r1=[-s*.9,-s*.9+1.15];r2=[s*.9,s*.9+1.15];by=-21-Math.abs(Math.cos(f))*1.8}
   const sx=Math.sin(na)*17,sy=by-Math.cos(na)*16;
-  const tady=S.st==='zeb'&&S.t>.18?S.n+1:S.n,ob=tady===22?1:tady===44?2:0,mir=tady===78&&S.st==='beh';
+  const tady=S.n,ob=tady===22?1:tady===44?2:0,mir=tady===78&&S.st==='beh';
   if(ob){                                                    // 22. princ, 44. kimono
     const lat=ob===1?'#fff':CERV,okr=ob===1?INK:NOC,s=Math.sin(f);
     if(ob===1&&S.st==='beh')r1=[1+s*.12,1.75+s*.12];
