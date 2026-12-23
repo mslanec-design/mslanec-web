@@ -1,6 +1,6 @@
 {
  "name": "Převodník jednotek",
- "short_name": "Převodník",
+ "short_name": "Převodník jednotek",
  "start_url": "prevodnik.html",
  "scope": "prevodnik.html",
  "display": "standalone",
