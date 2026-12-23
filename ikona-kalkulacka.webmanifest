@@ -1,6 +1,6 @@
 {
  "name": "Finanční kalkulačka",
- "short_name": "Finanční kalkulačka",
+ "short_name": "Finance",
  "start_url": "kalkulacka.html",
  "scope": "kalkulacka.html",
  "display": "standalone",
