@@ -1,6 +1,8 @@
 /* Anonymní počítání návštěv (mslanec.goatcounter.com). Bez cookies a bez cizího skriptu.
    Posílá jen název stránky nebo sekce, odkud návštěvník přišel a šířku displeje.
    Nikdy ne to, co si kdo zapíše nebo spočítá, proto ani parametry z adresy.
+   Jediná výjimka je značka v odkazu, který sdílíme: mslanec.cz/?li = LinkedIn, ?li-hra = LinkedIn (hra), ?mail, ?qr.
+   Po započítání z adresy zmizí, aby se nešířila dál, když někdo odkaz zkopíruje.
    Vlastní zařízení se vyřadí otevřením mslanec.cz/#nepocitat, zpátky se zapne přes mslanec.cz/#pocitat. */
 (()=>{
 const CIL='https://mslanec.goatcounter.com/count',KL='nepocitat';
@@ -8,11 +10,15 @@ let mimo=false;try{mimo=localStorage.getItem(KL)==='1';
   if(/^#(ne)?pocitat$/.test(location.hash)){mimo=location.hash==='#'+KL;mimo?localStorage.setItem(KL,'1'):localStorage.removeItem(KL);history.replaceState(null,'',location.pathname);
     alert(mimo?'Hotovo, návštěvy z tohoto zařízení se nepočítají.':'Návštěvy z tohoto zařízení se zase počítají.')}}catch(e){}
 const jede=!mimo&&!navigator.webdriver&&/(^|\.)mslanec\.cz$/.test(location.hostname);
+let znacka='';try{const q=new URLSearchParams(location.search);
+  for(const k of[...q.keys()]){const m=/^(li|mail|qr)(?:-([a-z0-9-]{1,30}))?$/.exec(k);if(m){znacka={li:'LinkedIn',mail:'E-mail',qr:'QR kód'}[m[1]]+(m[2]?' ('+m[2]+')':'');q.delete(k)}}
+  if(znacka)history.replaceState(null,'',location.pathname+(q.size||[...q].length?'?'+q:'')+location.hash)}catch(e){}
 const uz=new Set();
 function posli(p,t,udalost){
   if(uz.has(p))return;uz.add(p);
   const d={p,t,s:screen.width,b:0,rnd:Math.random().toString(36).slice(2,7)};
   if(udalost)d.e='true';
+  else if(znacka)d.r=znacka;
   else try{const r=new URL(document.referrer);if(r.hostname!==location.hostname)d.r=r.origin+r.pathname}catch(e){}
   const u=CIL+'?'+new URLSearchParams(d);
   if(window.__zkus)return window.__zkus.push(u);
